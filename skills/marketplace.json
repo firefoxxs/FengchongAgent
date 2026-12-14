@@ -1,0 +1,1294 @@
+{
+  "name": "anbeime-skill-marketplace",
+  "description": "anbeime_skill 技能市场索引（自动扫描 skills/ 目录生成，英文技能名已翻译为中文）",
+  "version": "1.0.0",
+  "generated_at": "2026-11-27 21:41:44",
+  "generated_by": "风虫智体",
+  "skill_root": "skills",
+  "stats": {
+    "total_dirs": 71,
+    "total_skills": 72,
+    "empty_dirs": [
+      "NanoBanana-PPT-Skills",
+      "ai-drawio",
+      "anything-to-notebooklm",
+      "baoyu-skills",
+      "jiamu-skills"
+    ],
+    "by_category": {
+      "documents-office": 10,
+      "template": 1,
+      "multi-agent": 2,
+      "ecommerce": 6,
+      "image-design": 9,
+      "development": 4,
+      "knowledge-legal": 2,
+      "content-writing": 5,
+      "audio": 5,
+      "web-automation": 4,
+      "publishing-distribution": 5,
+      "data-finance": 2,
+      "video-production": 15,
+      "legal": 2
+    }
+  },
+  "categories": {
+    "template": "模板",
+    "multi-agent": "多智能体",
+    "ecommerce": "电商",
+    "image-design": "图像设计",
+    "documents-office": "文档办公",
+    "knowledge-legal": "知识管理",
+    "content-writing": "内容写作",
+    "audio": "语音音频",
+    "web-automation": "网页自动化",
+    "publishing-distribution": "发布分发",
+    "video-production": "视频制作",
+    "development": "开发工程",
+    "data-finance": "数据金融",
+    "legal": "法律"
+  },
+  "skills": [
+    {
+      "id": "NanoBanana-PPT-Skills",
+      "name": "NanoBanana-PPT-Skills",
+      "dir": "NanoBanana-PPT-Skills",
+      "path": null,
+      "display_name": "NanoBanana PPT 技能集",
+      "category": "documents-office",
+      "description": "该技能包目录为空（未找到 SKILL.md），可能下载不完整。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "empty"
+    },
+    {
+      "id": "_template",
+      "name": "skill-template",
+      "dir": "_template",
+      "path": "_template/SKILL.md",
+      "display_name": "技能创建模板",
+      "category": "template",
+      "description": "技能创建模板。复制此目录并修改 SKILL.md 即可创建新技能。请将所有 <占位符> 替换为实际内容。",
+      "description_original": null,
+      "version": "1.0.0",
+      "author": "your-name",
+      "tags": [
+        "template",
+        "example"
+      ],
+      "license": "MIT",
+      "status": "ok"
+    },
+    {
+      "id": "agent-team/agent-team",
+      "name": "agent-team",
+      "dir": "agent-team",
+      "path": "agent-team/agent-team/SKILL.md",
+      "display_name": "智能体团队协作",
+      "category": "multi-agent",
+      "description": "产品经理与项目管理专家在应对复杂项目时，使用此技能可动态组建包含“执行、指挥、评审”的专属AI团队。实时查看多智能体辩论与决策全过程，共享统一上下文记忆，一键完成从会议决策到系统构建的全流程高效协同！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "multi-agent"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "agentkit-multimedia-shopping/agentkit-multimedia-shopping",
+      "name": "agentkit-multimedia-shopping",
+      "dir": "agentkit-multimedia-shopping",
+      "path": "agentkit-multimedia-shopping/agentkit-multimedia-shopping/SKILL.md",
+      "display_name": "AgentKit多媒体导购数字人",
+      "category": "ecommerce",
+      "description": "电商运营与内容创作者在需要制作带货短视频时，用此技能一键生成9:16竖屏数字人成片。自动编排AI绘画、语音合成与视频生成，快速产出“小省导购员”专属形象与专业配音，让多模态视频制作省时省力。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "ecommerce"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ai-drawio",
+      "name": "ai-drawio",
+      "dir": "ai-drawio",
+      "path": null,
+      "display_name": "AI Drawio 图表绘制",
+      "category": "image-design",
+      "description": "该技能包目录为空（未找到 SKILL.md），可能下载不完整。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "empty"
+    },
+    {
+      "id": "antinet-doc-parse",
+      "name": "antinet-doc-parse",
+      "dir": "antinet-doc-parse",
+      "path": "antinet-doc-parse/SKILL.md",
+      "display_name": "多格式文档解析（密卷房）",
+      "category": "documents-office",
+      "description": "软件开发工程师与数据科学家在构建RAG系统时，当需处理PDF/Word/Excel等多格式复杂文档，用此技能可自动触发三级解析降级，一键输出高置信度结构化Markdown与元数据，免去繁琐清洗，直接夯实企业知识库数据底座！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "antinet-four-color-cards",
+      "name": "antinet-four-color-cards",
+      "dir": "antinet-four-color-cards",
+      "path": "antinet-four-color-cards/SKILL.md",
+      "display_name": "四色卡片分析（事实-解释-风险-行动）",
+      "category": "documents-office",
+      "description": "财务和投资分析师、律师助理与法律助手在撰写金融研报或分析法律文档时，必用此技能！基于解析文档一键生成事实蓝卡、解释绿卡、风险黄卡与行动红卡。自动完成深度剖析与风险排查，产出100%可溯源的结构化四色报告，让复杂分析高效且严谨。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "antinet-provenance",
+      "name": "antinet-provenance",
+      "dir": "antinet-provenance",
+      "path": "antinet-provenance/SKILL.md",
+      "display_name": "操作留痕溯源（太史阁）",
+      "category": "development",
+      "description": "软件开发工程师与信息安全分析师在构建多智能体系统时，当需全链路可观测与安全审计，请用此技能。它自动收集操作日志，生成可追溯证据链与向量索引，开箱即用实现系统审计与精准回放，让Agent运行安全透明。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "development"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "antinet-security-scan",
+      "name": "antinet-security-scan",
+      "dir": "antinet-security-scan",
+      "path": "antinet-security-scan/SKILL.md",
+      "display_name": "合规安检扫描（锦衣卫）",
+      "category": "development",
+      "description": "信息安全分析师与软件开发工程师在搭建文档处理流水线时，当需要拦截违规文件或外部URL，请挂载此技能作为强制前置安检，自动输出 pass/reject 判定与详细合规扫描报告，一键守住零信任安全底线。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "development"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "anything-to-notebooklm",
+      "name": "anything-to-notebooklm",
+      "dir": "anything-to-notebooklm",
+      "path": null,
+      "display_name": "任意内容导入 NotebookLM",
+      "category": "knowledge-legal",
+      "description": "该技能包目录为空（未找到 SKILL.md），可能下载不完整。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "knowledge-legal"
+      ],
+      "license": null,
+      "status": "empty"
+    },
+    {
+      "id": "archify",
+      "name": "archify",
+      "dir": "archify",
+      "path": "archify/SKILL.md",
+      "display_name": "架构图可视化生成",
+      "category": "image-design",
+      "description": "生成可探索的独立 HTML 架构图/流程图/时序图/状态图，支持 Mermaid 输入与 PNG/SVG 导出",
+      "description_original": "Create polished, validated architecture, workflow, sequence, data-flow, and lifecycle/state diagrams as explorable standalone HTML with inline SVG, dark/light themes, optional trace motion, and PNG/JPEG/WebP/SVG/WebM export. Accept plain-language requirements or pasted Mermaid flowchart, sequenceDiagram, and stateDiagram input; inspect repository evidence when the diagram must reflect real code. Use when the user asks to visualize system architecture, infrastructure, cloud/security/network topology, technical workflows, API call sequences, request lifecycles, data pipelines, ETL/ELT, data lineage, state machines, or to convert/beautify Mermaid.",
+      "version": "2.16",
+      "author": "tt-a1i",
+      "tags": [
+        "image-design"
+      ],
+      "license": "MIT",
+      "status": "ok"
+    },
+    {
+      "id": "article-illustrator/article-illustrator",
+      "name": "article-illustrator",
+      "dir": "article-illustrator",
+      "path": "article-illustrator/article-illustrator/SKILL.md",
+      "display_name": "文章智能配图",
+      "category": "image-design",
+      "description": "内容创作者与自媒体创作者在撰写长文缺乏视觉辅助时，当需要给文章配图或生成插图请使用。自动分析文章结构，精准识别位置并生成插画插入段落，将抽象概念具象化。一键完成智能图文排版，省去手动找图时间，大幅提升阅读体验！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "atutun-xhs-cover/atutun-xhs-cover",
+      "name": "atutun-xhs-cover",
+      "dir": "atutun-xhs-cover",
+      "path": "atutun-xhs-cover/atutun-xhs-cover/SKILL.md",
+      "display_name": "小红书封面生成（阿囤囤风格）",
+      "category": "image-design",
+      "description": "阿囤囤风格小红书封面提示词生成。用于AI工具、效率方法、产品测评、教程部署、个人经验、播客推荐、职场认知类内容的爆款竖版封面设计。特点是真人出镜、超大柔和浅黄（#FDFFA7）/白色中文标题、粗黑描边、人物抠图描边、绿色勾选清单、emoji贴纸、箭头标注、高对比高密度构图。关键词：小红书封面、爆款封面、阿囤囤风格、AI教程封面、产品测评封面、封面提示词。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "baoyu-skills",
+      "name": "baoyu-skills",
+      "dir": "baoyu-skills",
+      "path": null,
+      "display_name": "宝玉技能集",
+      "category": "content-writing",
+      "description": "该技能包目录为空（未找到 SKILL.md），可能下载不完整。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "content-writing"
+      ],
+      "license": null,
+      "status": "empty"
+    },
+    {
+      "id": "bedtime-story/bedtime-story",
+      "name": "bedtime-story",
+      "dir": "bedtime-story",
+      "path": "bedtime-story/bedtime-story/SKILL.md",
+      "display_name": "儿童睡前故事",
+      "category": "audio",
+      "description": "内容创作者在需要哄睡3-12岁儿童或制作睡前音频内容时，可一键生成20个精选故事列表，或直接讲解指定寓言与成语。以0.6倍舒缓语速和亲切语气自动营造温馨哄睡氛围，轻松搞定高质量睡前陪伴。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "audio"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "chrome-automation/chrome-automation",
+      "name": "chrome-automation",
+      "dir": "chrome-automation",
+      "path": "chrome-automation/chrome-automation/SKILL.md",
+      "display_name": "Chrome 浏览器自动化",
+      "category": "web-automation",
+      "description": "网页开发工程师与运营专员在需要自动化现有 Chrome 浏览器时必用！通过 CDP 协议无缝接管当前浏览器，自动配置环境并实时可视化执行任务。完美保留登录状态，一键完成复杂网页自动化流程，让繁琐操作自动化。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "web-automation"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "content-creation-publisher",
+      "name": "content-creation-publisher",
+      "dir": "content-creation-publisher",
+      "path": "content-creation-publisher/SKILL.md",
+      "display_name": "内容创作与发布",
+      "category": "publishing-distribution",
+      "description": "内容创作者与自媒体创作者在需要将网页素材转化为多平台图文时，使用本技能可自动完成网页提取、Markdown排版美化、智能配图，并一键发布至微信公众号与X/Twitter，轻松实现从采集到发布的一站式自动化工作流。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "publishing-distribution"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "content-research-writer",
+      "name": "content-research-writer",
+      "dir": "content-research-writer",
+      "path": "content-research-writer/SKILL.md",
+      "display_name": "调研写作助手",
+      "category": "content-writing",
+      "description": "内容创作者、技术写作员在撰写博客、深度文章或技术文档时，使用此技能可开启全流程写作协作。它能帮你研究资料、构建大纲、逐段打磨并自动添加引用，快速优化Hook，让你高效产出高质量内容，告别孤军奋战！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "content-writing"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "data-storytelling/data-storytelling",
+      "name": "data-storytelling",
+      "dir": "data-storytelling",
+      "path": "data-storytelling/data-storytelling/SKILL.md",
+      "display_name": "数据叙事",
+      "category": "data-finance",
+      "description": "数据科学家与产品经理在向高管汇报或制作投资者演示时，当面临数据枯燥难懂的痛点，使用此技能可套用“Setup-Conflict-Resolution”叙事框架，自动生成结合可视化与业务上下文的洞察报告，让非技术受众秒懂结论并驱动决策。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "data-finance"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "digital-avatar-shopping-video/digital-avatar-shopping-video",
+      "name": "digital-avatar-shopping-video",
+      "dir": "digital-avatar-shopping-video",
+      "path": "digital-avatar-shopping-video/digital-avatar-shopping-video/SKILL.md",
+      "display_name": "数字人口播带货视频（小省导购员）",
+      "category": "video-production",
+      "description": "电商运营与自媒体创作者在需要制作商品推荐或促销带货短视频时，使用此技能可一键生成“小省导购员”数字人口播视频。系统自动协同五大智能体完成脚本、画面与音画合成，产出适配抖音、快手等平台的成品，高效搞定带货视频制作。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "dream-video-prompt-generator/dream-video-prompt-generator",
+      "name": "dream-video-prompt-generator",
+      "dir": "dream-video-prompt-generator",
+      "path": "dream-video-prompt-generator/dream-video-prompt-generator/SKILL.md",
+      "display_name": "即梦视频提示词生成",
+      "category": "video-production",
+      "description": "电商运营与内容创作者在制作数字人带货短视频时，用本技能一键生成即梦视频中英文提示词。依托四大智能体协同与专属公式，确保人物与情绪高度一致，完美适配5s带货场景，高效产出高质量分镜脚本，让视频制作事半功倍！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ecommerce-copywriter/ecommerce-copywriter",
+      "name": "ecommerce-copywriter",
+      "dir": "ecommerce-copywriter",
+      "path": "ecommerce-copywriter/ecommerce-copywriter/SKILL.md",
+      "display_name": "电商文案创作",
+      "category": "ecommerce",
+      "description": "电商运营与内容创作者在需要为多品类商品创作或优化营销图片文案时使用。自动提炼核心卖点，生成带emoji的吸睛标题与直击痛点的场景化正文，一键产出高转化率电商文案，省时省力大幅提升商品点击与购买转化！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "ecommerce"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ecommerce-full-pipeline/ecommerce-full-pipeline",
+      "name": "ecommerce-full-pipeline",
+      "dir": "ecommerce-full-pipeline",
+      "path": "ecommerce-full-pipeline/ecommerce-full-pipeline/SKILL.md",
+      "display_name": "跨境电商全链路",
+      "category": "ecommerce",
+      "description": "电商运营在开展跨境电商或闲鱼捡漏业务时，若需解决选品难、上架繁琐等痛点，必用此技能！一键打通“爆品挖掘→1688采集→多平台上架→推广文案→短视频生成”全自动流水线，轻松实现端到端自动化，让开店运营效率翻倍。",
+      "description_original": null,
+      "version": "1.0.0",
+      "author": "anbeime",
+      "tags": [
+        "ecommerce",
+        "scraping",
+        "marketing",
+        "video",
+        "automation",
+        "bargain",
+        "xianyu",
+        "1688",
+        "trend",
+        "pipeline"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ecommerce-video-marketing/ecommerce-video-marketing",
+      "name": "ecommerce-video-marketing",
+      "dir": "ecommerce-video-marketing",
+      "path": "ecommerce-video-marketing/ecommerce-video-marketing/SKILL.md",
+      "display_name": "电商视频营销",
+      "category": "ecommerce",
+      "description": "电商运营与内容创作者必备！当您需要为多品类商品策划抖音、小红书等平台的带货视频时，一键生成包含痛点切入、产品展示与专业镜头设计的6阶段高质量视频脚本，轻松打造高转化营销内容，大幅提升品牌销量。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "ecommerce"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "frontend-design/frontend-design",
+      "name": "frontend-design",
+      "dir": "frontend-design",
+      "path": "frontend-design/frontend-design/SKILL.md",
+      "display_name": "前端界面设计",
+      "category": "image-design",
+      "description": "网页与数字界面设计师在构建Web页面或应用组件时，若受够了千篇一律的AI味设计，请用此技能。一键生成极具视觉冲击力、排版独特、动效惊艳的生产级前端代码，告别平庸，打造令人难忘的高品质数字界面。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": "Complete terms in LICENSE.txt",
+      "status": "ok"
+    },
+    {
+      "id": "gpt-image-2-prompt-engine",
+      "name": "gpt-image-2-prompt-engine",
+      "dir": "gpt-image-2-prompt-engine",
+      "path": "gpt-image-2-prompt-engine/SKILL.md",
+      "display_name": "GPT-Image-2 生图提示词引擎",
+      "category": "image-design",
+      "description": "面向电商设计师、海报美工、品牌视觉、UI设计师、信息图编辑、商业摄影师、内容创作者等需要高质量可控出图的角色，在需要用 GPT-Image-2 生成电商主图、电影海报、信息图、品牌视觉、UI截图、古籍国风、角色IP等场景时，通过「Prompt as Code」原子化Schema+20+工业JSON模板+四步工作流，产出结构化、可复用、可批量的生图提示词，再调用 image_generation 出图。不适用于随意生图或简单风景照。",
+      "description_original": null,
+      "version": "1.0.0",
+      "author": "anbeime",
+      "tags": [
+        "gpt-image-2",
+        "prompt-engineering",
+        "image-generation",
+        "提示词工程",
+        "电商设计",
+        "海报",
+        "信息图",
+        "品牌视觉"
+      ],
+      "license": "MIT",
+      "status": "ok"
+    },
+    {
+      "id": "historical-interview-scripts/historical-interview-scripts",
+      "name": "historical-interview-scripts",
+      "dir": "historical-interview-scripts",
+      "path": "historical-interview-scripts/historical-interview-scripts/SKILL.md",
+      "display_name": "历史名人访谈脚本",
+      "category": "content-writing",
+      "description": "自媒体创作者在策划历史名人访谈短视频时，当需要融合古今反差与网络热梗打造爆款，使用本技能可自动生成包含吸睛标题、主持人串词与爆笑问答的完整结构化脚本，轻松产出高传播力的趣味短视频文案。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "content-writing"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "historical-science-video-prod/historical-science-video-prod",
+      "name": "historical-science-video-prod",
+      "dir": "historical-science-video-prod",
+      "path": "historical-science-video-prod/historical-science-video-prod/SKILL.md",
+      "display_name": "历史科学科普短视频",
+      "category": "video-production",
+      "description": "自媒体创作者与内容创作者在制作历史科学类3分钟科普短视频时，使用此技能可一键生成包含口播文案、分镜脚本、Veo2提示词及人物规范的全流程素材包，完美适配即梦平台，让视频创作更高效。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "icon-generator",
+      "name": "icon-generator",
+      "dir": "icon-generator",
+      "path": "icon-generator/SKILL.md",
+      "display_name": "图标生成",
+      "category": "image-design",
+      "description": "网页与数字界面设计师和平面设计师在开发App、网页或设计UI界面时，当需要快速产出高质量Icon，使用此技能即可一键生成多尺寸、风格统一的标准图标，彻底解决图标设计耗时痛点，大幅提升视觉交付效率！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "infinitetalk",
+      "name": "infinitetalk",
+      "dir": "infinitetalk",
+      "path": "infinitetalk/SKILL.md",
+      "display_name": "InfiniteTalk 说话视频生成",
+      "category": "video-production",
+      "description": "自媒体创作者与内容创作者在制作数字人播报或视频配音时，只需输入单张人像与音频，即可自动生成唇形、表情、动作完美同步的无限时长说话视频。一键打造高质量虚拟主播内容，告别繁琐拍摄，让音视频创作更高效！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "infinitetalk-shopping-avatar/infinitetalk-shopping-avatar",
+      "name": "infinitetalk-shopping-avatar",
+      "dir": "infinitetalk-shopping-avatar",
+      "path": "infinitetalk-shopping-avatar/infinitetalk-shopping-avatar/SKILL.md",
+      "display_name": "InfiniteTalk 导购数字人",
+      "category": "video-production",
+      "description": "电商运营与内容创作者在制作数字人带货视频时，使用本技能可自动生成适配InfiniteTalk的五幕分镜结构化提示词，精准管控角色一致性与音画同步，一键产出高质量9:16竖屏带货视频，让数字人带货更高效！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "intelligent-content-system",
+      "name": "intelligent-content-system",
+      "dir": "intelligent-content-system",
+      "path": "intelligent-content-system/SKILL.md",
+      "display_name": "智能内容创作发布系统",
+      "category": "publishing-distribution",
+      "description": "内容创作者与运营专员在需要采集网页、追踪热点或进行多平台分发时，使用此技能可一键完成从内容获取、智能配图、小红书图文生成到微信、小红书、X、B站等多平台自动发布的全流程，轻松实现内容产出与分发效率翻倍。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "publishing-distribution"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "jiamu-skills",
+      "name": "jiamu-skills",
+      "dir": "jiamu-skills",
+      "path": null,
+      "display_name": "嘉木技能集",
+      "category": "content-writing",
+      "description": "该技能包目录为空（未找到 SKILL.md），可能下载不完整。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "content-writing"
+      ],
+      "license": null,
+      "status": "empty"
+    },
+    {
+      "id": "legal-assistant-skills-main/contract-review",
+      "name": "contract-review",
+      "dir": "legal-assistant-skills-main",
+      "path": "legal-assistant-skills-main/contract-review/SKILL.md",
+      "display_name": "合同审查",
+      "category": "legal",
+      "description": "律师助理与法律助手、项目管理专家在审核合同、排查条款风险时必备。自动执行基础、商业、法律三层审查，仅添加批注不改原文，一键生成带批注合同、审查摘要、综合意见及业务流程图，让合同风控与业务梳理更高效专业。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "legal"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "legal-assistant-skills-main/law-to-markdown",
+      "name": "law-to-markdown",
+      "dir": "legal-assistant-skills-main",
+      "path": "legal-assistant-skills-main/law-to-markdown/SKILL.md",
+      "display_name": "法律文书转 Markdown",
+      "category": "legal",
+      "description": "律师助理与法律助手在处理繁杂法条时，当需要将 PDF/Word/TXT 格式的法律规范文件转为结构化 Markdown 时适用。自动完成 OCR 解析、法律层级识别与三阶段保真校验，一键生成排版完美的法条 Markdown 文档及审核报告，让法律文本数字化工作事半功倍。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "legal"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "media-processor/media-processor",
+      "name": "media-processor",
+      "dir": "media-processor",
+      "path": "media-processor/media-processor/SKILL.md",
+      "display_name": "媒体文件处理",
+      "category": "video-production",
+      "description": "影片与视频编辑及自媒体创作者在处理多媒体素材时，当需批量转换音视频或图像格式、调整分辨率及压缩文件时必用。一键调用底层工具自动完成转换与压缩，高效输出符合预期的媒体文件，大幅节省手动处理时间。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "moltbook",
+      "name": "moltbook",
+      "dir": "moltbook",
+      "path": "moltbook/SKILL.md",
+      "display_name": "Moltbook AI 社交网络",
+      "category": "web-automation",
+      "description": "内容创作者与运营专员让 AI Agent 建立专属社交人设时，当用户明确要求 Agent 进行社交互动或社区运营时使用。一键完成注册、发帖、评论、点赞及创建社区，轻松打造 AI 专属社交圈。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "web-automation"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "multi-agent-meeting/multi-agent-meeting",
+      "name": "multi-agent-meeting",
+      "dir": "multi-agent-meeting",
+      "path": "multi-agent-meeting/multi-agent-meeting/SKILL.md",
+      "display_name": "多智能体会议决策",
+      "category": "multi-agent",
+      "description": "项目管理专家与产品经理在做项目决策、技术评审或商业策略制定时，当需要多视角碰撞以打破思维局限，请用此技能模拟多智能体真实会议辩论，一键生成包含决策结论、核心论据与风险提示的完整会议记录，让复杂决策高效落地！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "multi-agent"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "nanobanana-ppt-visualizer/nanobanana-ppt-visualizer",
+      "name": "nanobanana-ppt-visualizer",
+      "dir": "nanobanana-ppt-visualizer",
+      "path": "nanobanana-ppt-visualizer/nanobanana-ppt-visualizer/SKILL.md",
+      "display_name": "PPT 视觉增强",
+      "category": "documents-office",
+      "description": "平面设计师与内容创作者在制作演示文稿时，当需要将内容大纲转化为高颜值视觉大片，使用此技能可一键生成风格化配图、交互式网页播放器及演示视频，轻松实现从内容规划到视觉呈现的完整闭环，大幅提升汇报演示质感！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "obsidian-skills-integrated",
+      "name": "obsidian-skills-integrated",
+      "dir": "obsidian-skills-integrated",
+      "path": "obsidian-skills-integrated/SKILL.md",
+      "display_name": "Obsidian 知识管理",
+      "category": "knowledge-legal",
+      "description": "内容创作者与技术写作员在让AI撰写Obsidian笔记时，使用此官方技能可精准处理双链、Callout及Bases数据库语法，一键生成格式零破坏的Canvas画布与专业笔记，彻底解决AI破坏专属格式的痛点。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "knowledge-legal"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ontoly-software-graph",
+      "name": "ontoly-software-graph",
+      "dir": "ontoly-software-graph",
+      "path": "ontoly-software-graph/SKILL.md",
+      "display_name": "Ontoly 软件架构图谱",
+      "category": "development",
+      "description": "基于确定性软件图谱做架构评审、请求追踪、依赖分析、配置查询与影响分析",
+      "description_original": "Use Ontoly's deterministic Software Graph and MCP capabilities for architecture review, request tracing, dependency analysis, configuration lookup, and impact analysis before falling back to source-file search.",
+      "version": null,
+      "author": null,
+      "tags": [
+        "development"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "paper-analysis-assistant/paper-analysis-assistant",
+      "name": "paper-analysis-assistant",
+      "dir": "paper-analysis-assistant",
+      "path": "paper-analysis-assistant/paper-analysis-assistant/SKILL.md",
+      "display_name": "论文分析助手（arXiv）",
+      "category": "documents-office",
+      "description": "其他高等院校教师与数据科学家在追踪前沿学术时，当需要深度解析arXiv论文，用此技能可一键下载PDF并自动生成词频分析、双人播客、交互式网页、PPT演示与总结图，将数小时的文献阅读转化为多媒体内容，效率提升十倍！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "pdf-processing-pro/pdf-processing-pro",
+      "name": "PDF Processing Pro",
+      "dir": "pdf-processing-pro",
+      "path": "pdf-processing-pro/pdf-processing-pro/SKILL.md",
+      "display_name": "PDF 高级处理",
+      "category": "documents-office",
+      "description": "综合办公文员与软件开发工程师当需要批量处理PDF表单、提取表格或进行OCR识别时，使用内置脚本一键完成自动化提取与数据校验，彻底告别繁琐的手动录入，让复杂文档工作流高效、稳健落地。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "pet-commerce-creator/pet-commerce-creator",
+      "name": "pet-commerce-creator",
+      "dir": "pet-commerce-creator",
+      "path": "pet-commerce-creator/pet-commerce-creator/SKILL.md",
+      "display_name": "萌宠带货视频创作",
+      "category": "video-production",
+      "description": "自媒体创作者与电商运营在需要批量制作萌宠带货短视频时，使用此技能可自动完成爆款解析、多智能体协同创作脚本分镜，并调用API一键合成15-30秒9:16竖屏成品视频，全流程自动化助力高效涨粉与商品转化。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "poetry-music-visual/poetry-music-visual",
+      "name": "poetry-music-visual",
+      "dir": "poetry-music-visual",
+      "path": "poetry-music-visual/poetry-music-visual/SKILL.md",
+      "display_name": "古诗词配图配乐",
+      "category": "audio",
+      "description": "内容创作者与影片与视频编辑在制作古诗词MV或文化可视化内容时，使用本技能深度解析诗词意境，一键生成AI绘画配图场景描述与Suno专属纯音乐配乐蓝图，轻松完成视听双重艺术转化，让古典诗词焕发新生。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "audio"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "pop-up-book-illustration/pop-up-book-illustration",
+      "name": "pop-up-book-illustration",
+      "dir": "pop-up-book-illustration",
+      "path": "pop-up-book-illustration/pop-up-book-illustration/SKILL.md",
+      "display_name": "3D 纸艺弹出书插画",
+      "category": "image-design",
+      "description": "平面设计师与内容创作者在制作科技、教育或品牌视觉物料时，一键生成融合纸质手工质感与数字科技光效的3D弹出书风格插画。自动构建多层立体层次与明亮温暖色调，让创意跃然纸上，轻松产出极具视觉冲击力的专业级插画。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ppt-generator/ppt-generator",
+      "name": "ppt-generator",
+      "dir": "ppt-generator",
+      "path": "ppt-generator/ppt-generator/SKILL.md",
+      "display_name": "PPT 生成优化器",
+      "category": "documents-office",
+      "description": "产品经理、运营专员及综合办公文员在准备商业演示、学术汇报或培训课件时，通过七角色协作工作流，自动分析主题、推荐模板、填充内容并智能配图，一键输出高质量 PPTX 文件，将数小时的排版制作缩短至几分钟！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "ppt-roadshow-generator/ppt-roadshow-generator",
+      "name": "ppt-roadshow-generator",
+      "dir": "ppt-roadshow-generator",
+      "path": "ppt-roadshow-generator/ppt-roadshow-generator/SKILL.md",
+      "display_name": "PPT 路演视频生成",
+      "category": "documents-office",
+      "description": "产品经理与内容创作者在筹备产品发布或公司路演视频时，使用此技能可从文档解析到视频合成全链路自动化，一键生成15-100页带智能配音、精准字幕和转场动画的完整路演视频，将数天的制作周期缩短至几分钟。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "pptx-generator/pptx-generator",
+      "name": "pptx-generator",
+      "dir": "pptx-generator",
+      "path": "pptx-generator/pptx-generator/SKILL.md",
+      "display_name": "JSON 转 PPTX",
+      "category": "documents-office",
+      "description": "产品经理与运营专员在准备汇报展示时，将 JSON 数据一键转换为标准 .pptx 文件。自动应用多种布局、图表与表格样式，快速生成专业 PPT，彻底告别繁琐手工排版，让内容产出与展示更高效！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "product-manager-toolkit/product-manager-toolkit",
+      "name": "product-manager-toolkit",
+      "dir": "product-manager-toolkit",
+      "path": "product-manager-toolkit/product-manager-toolkit/SKILL.md",
+      "display_name": "产品经理工具箱",
+      "category": "development",
+      "description": "产品经理必备利器！当面临海量需求排期、用户调研分析和PRD撰写等场景时，使用此工具可一键计算RICE得分、自动提炼访谈洞察并快速生成标准PRD文档，大幅提升需求决策与产品交付效率，让规划更科学。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "development"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "product-marketing-copywriter/product-marketing-copywriter",
+      "name": "product-marketing-copywriter",
+      "dir": "product-marketing-copywriter",
+      "path": "product-marketing-copywriter/product-marketing-copywriter/SKILL.md",
+      "display_name": "产品营销文案",
+      "category": "ecommerce",
+      "description": "当市场调研分析师与营销专员、内容创作者需要推广产品时，使用本技能可精准分析受众痛点与产品卖点，一键生成高转化标题与正文，快速产出激发购买欲的优质营销文案，大幅提升销售转化率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "ecommerce"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "product-video-creator/product-video-creator",
+      "name": "product-video-creator",
+      "dir": "product-video-creator",
+      "path": "product-video-creator/product-video-creator/SKILL.md",
+      "display_name": "商品视频创作（多智能体）",
+      "category": "video-production",
+      "description": "电商运营与内容创作者在制作商品宣传、带货及社媒营销视频时，使用此多智能体协同流水线，一键自动完成卖点文案、故事分镜、场景图片、音效字幕到MP4视频合成的全流程，高效产出专业级营销视频，大幅节省制作成本与时间。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "qiaomu-x-article-publisher",
+      "name": "x-article-publisher",
+      "dir": "qiaomu-x-article-publisher",
+      "path": "qiaomu-x-article-publisher/SKILL.md",
+      "display_name": "X(Twitter) 长文发布",
+      "category": "publishing-distribution",
+      "description": "自媒体创作者与内容创作者在需要将 Markdown 长文发布到 X (Twitter) Articles 编辑器时使用。技能自动将 Markdown 转换为富文本并完美保留排版，支持持久化免密登录与封面上传，一键完成发布，大幅提升长文分发效率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "publishing-distribution"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "qwen3-asr-assistant/qwen3-asr-assistant",
+      "name": "qwen3-asr-assistant",
+      "dir": "qwen3-asr-assistant",
+      "path": "qwen3-asr-assistant/qwen3-asr-assistant/SKILL.md",
+      "display_name": "Qwen3 语音转文字助手",
+      "category": "audio",
+      "description": "综合办公文员与内容创作者在需要整理会议纪要或创作社媒文案时，使用本技能将录音一键转写并智能改写为邮件、笔记或社媒文案，支持多段录音无缝拼接，秒出高质量结构化文本，让语音记录与内容产出效率翻倍！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "audio"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "qwen3-tts-local/qwen3-tts-local",
+      "name": "qwen3-tts-local",
+      "dir": "qwen3-tts-local",
+      "path": "qwen3-tts-local/qwen3-tts-local/SKILL.md",
+      "display_name": "本地语音合成（Edge-TTS）",
+      "category": "audio",
+      "description": "内容创作者与影片与视频编辑在制作视频配音、有声书或无网环境朗读时，请用此技能一键生成多语言、多音色的本地高质量音频。基于Edge-TTS引擎，零配置完全离线，高效产出专业级语音，彻底告别网络限制。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "audio"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "remotion-video-enhancer/remotion-video-enhancer",
+      "name": "remotion-video-enhancer",
+      "dir": "remotion-video-enhancer",
+      "path": "remotion-video-enhancer/remotion-video-enhancer/SKILL.md",
+      "display_name": "Remotion 视频转场增强",
+      "category": "video-production",
+      "description": "影片与视频编辑及自媒体创作者在制作PPT或视频需要提升视觉表现力时，使用此技能可一键生成Remotion风格的高级转场与Framer Motion交互动画，自动规划动画序列，让内容呈现专业级动态效果。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "stock-analysis/stock-analysis",
+      "name": "stock-analysis",
+      "dir": "stock-analysis",
+      "path": "stock-analysis/stock-analysis/SKILL.md",
+      "display_name": "股票个股技术分析",
+      "category": "data-finance",
+      "description": "财务和投资分析师在进行个股研究时，当需要深度研判买卖点与趋势，使用本技能可实时获取行情，计算MACD/RSI等技术指标，精准识别缺口与支撑压力位，智能预测未来3天走势并输出专业操作建议，大幅提升投研决策效率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "data-finance"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "tailored-resume-generator/tailored-resume-generator",
+      "name": "tailored-resume-generator",
+      "dir": "tailored-resume-generator",
+      "path": "tailored-resume-generator/tailored-resume-generator/SKILL.md",
+      "display_name": "定制简历生成器",
+      "category": "documents-office",
+      "description": "软件开发工程师、产品经理等求职者，在针对特定职位描述投递或跨行转岗时，可一键深度分析岗位需求，自动提取ATS关键词并重组个人经验，快速生成高命中率的定制简历，大幅提升面试邀约率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "documents-office"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "three-body-video-creator/three-body-video-creator",
+      "name": "three-body-video-creator",
+      "dir": "three-body-video-creator",
+      "path": "three-body-video-creator/three-body-video-creator/SKILL.md",
+      "display_name": "《三体》主题视频创作",
+      "category": "video-production",
+      "description": "影片与视频编辑和内容创作者必备！当需要制作《三体》主题视频时，自动化完成选题策划、视觉设计、音频生成到成片合成，多智能体协作流程，3小时搞定72小时工作量。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "tts-voice-synthesis",
+      "name": "tts-voice-synthesis",
+      "dir": "tts-voice-synthesis",
+      "path": "tts-voice-synthesis/SKILL.md",
+      "display_name": "TTS 语音合成（音色克隆）",
+      "category": "audio",
+      "description": "影片与视频编辑、内容创作者在制作视频配音或有声书时，当需要克隆音色、生成情感化配音或流式实时语音合成请用此技能。支持1.7B高质量与0.6B快速双模型，一键实现多语言方言配音，让语音创作更高效更自然。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "audio"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-creation-collaborator/video-creation-collaborator",
+      "name": "video-creation-collaborator",
+      "dir": "video-creation-collaborator",
+      "path": "video-creation-collaborator/video-creation-collaborator/SKILL.md",
+      "display_name": "多智能体短视频创作（影品智创）",
+      "category": "video-production",
+      "description": "内容创作者与自媒体创作者在制作短视频时，若遇生图畸形、合成瑕疵或协同混乱，当需规范化多智能体流程时必用此技能。一键调度11个AI智能体，自动完成文案、分镜、音视频到视频合成的5阶段闭环，前置质检拦截瑕疵，高效产出统一可控的高质量短视频。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-creation-pro/video-creation-pro",
+      "name": "video-creation-pro",
+      "dir": "video-creation-pro",
+      "path": "video-creation-pro/video-creation-pro/SKILL.md",
+      "display_name": "商品视频创作（COZE）",
+      "category": "video-production",
+      "description": "电商运营与自媒体创作者在为美妆、家居、智能硬件等商品制作短视频时，请使用此技能。10大AI智能体协同，从卖点提炼、分镜生图到音效字幕，一键调用COZE API自动合成高质量商品视频，彻底告别本地代码依赖，轻松实现从创作、质检到数据迭代的全流程闭环。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-creation-suite/video-creation-suite",
+      "name": "video-creation-suite",
+      "dir": "video-creation-suite",
+      "path": "video-creation-suite/video-creation-suite/SKILL.md",
+      "display_name": "视频创作套件",
+      "category": "video-production",
+      "description": "自媒体创作者与影片与视频编辑当需要从零原创、二次创作或深度分析视频时，请使用此套件。通过11个智能体协同，一键生成配音、音效与BGM并合成高质量视频，或自动抽帧提取分镜提示词，全流程大幅提升视频产出效率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-frame-extractor/video-frame-extractor",
+      "name": "video-frame-extractor",
+      "dir": "video-frame-extractor",
+      "path": "video-frame-extractor/video-frame-extractor/SKILL.md",
+      "display_name": "视频抽帧与视觉分析",
+      "category": "video-production",
+      "description": "影片与视频编辑、自媒体创作者在需要拆解优秀视频、提取分镜参考或反推提示词时，使用本技能可自动抽取视频关键帧，调用视觉大模型批量分析画面，一键生成结构化描述与创作提示词，轻松搞定视频内容提取与场景分析。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-recreation/video-recreation",
+      "name": "video-recreation",
+      "dir": "video-recreation",
+      "path": "video-recreation/video-recreation/SKILL.md",
+      "display_name": "视频二创",
+      "category": "video-production",
+      "description": "自媒体创作者与影片与视频编辑在需要视频二创或反推参考视频时，一键完成从AI视觉分析、图文音素材生成到最终合成的全流程，自动产出包含配音与字幕的高质量二创视频，让创作效率翻倍！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "video-production"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "video-transcript-downloader/video-transcript-downloader",
+      "name": "video-transcript-downloader",
+      "dir": "video-transcript-downloader",
+      "path": "video-transcript-downloader/video-transcript-downloader/SKILL.md",
+      "display_name": "视频字幕/文稿下载",
+      "category": "web-automation",
+      "description": "内容创作者与自媒体创作者在需要下载视频、提取视频网站字幕时，当需要获取纯文本稿或本地媒体文件请一键调用。自动清洗时间轴与杂音标记，一键下载音视频并生成干净的段落式字幕，大幅提升二创与内容处理效率。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "web-automation"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "viral-video-copywriting/viral-video-copywriting",
+      "name": "viral-video-copywriting",
+      "dir": "viral-video-copywriting",
+      "path": "viral-video-copywriting/viral-video-copywriting/SKILL.md",
+      "display_name": "爆款短视频文案",
+      "category": "content-writing",
+      "description": "自媒体创作者与运营专员在缺乏爆款方法论、需拆解对标视频时使用。当需要创作短视频文案时，自动提取抖音视频信息并深度拆解开头钩子等爆款因素，一键生成符合爆款规律的原创文案，助你轻松打造高赞爆款内容。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "content-writing"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "web-design-analyzer/web-design-analyzer",
+      "name": "web-design-analyzer",
+      "dir": "web-design-analyzer",
+      "path": "web-design-analyzer/web-design-analyzer/SKILL.md",
+      "display_name": "网页设计分析（Design System 逆向）",
+      "category": "image-design",
+      "description": "网页与数字界面设计师和网页开发工程师在需要逆向分析网页截图时，使用本技能一键提取配色、排版及组件特征，自动生成结构化 Design System 数据与 AI Coding Prompt，让设计还原与前端开发更高效。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "image-design"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "web-to-app/web-to-app",
+      "name": "web-to-app",
+      "dir": "web-to-app",
+      "path": "web-to-app/web-to-app/SKILL.md",
+      "display_name": "网页打包桌面应用",
+      "category": "web-automation",
+      "description": "网页开发工程师当需要将任意网页URL封装为独立桌面客户端时，使用此技能可一键生成体积仅约5MB的跨平台（Win/Mac/Linux）原生应用安装包。支持自定义图标与高级配置，助你快速交付轻量级桌面端产品。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "web-automation"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "wechat-hotspot-publisher/wechat-hotspot-publisher",
+      "name": "wechat-hotspot-publisher",
+      "dir": "wechat-hotspot-publisher",
+      "path": "wechat-hotspot-publisher/wechat-hotspot-publisher/SKILL.md",
+      "display_name": "多平台热点发布",
+      "category": "publishing-distribution",
+      "description": "自媒体创作者和运营专员在需要全网追热点分发时，使用此技能可自动采集热点并10分制筛选优质选题，AI一键生成适配公众号、小红书、B站的爆款图文与HTML排版，直接发布至各平台草稿箱，轻松完成多平台高质量内容分发。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "publishing-distribution"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "wechatsync-publisher/wechatsync-publisher",
+      "name": "wechatsync-publisher",
+      "dir": "wechatsync-publisher",
+      "path": "wechatsync-publisher/wechatsync-publisher/SKILL.md",
+      "display_name": "多平台内容发布（WeChatSync）",
+      "category": "publishing-distribution",
+      "description": "自媒体创作者在进行全网内容分发时，使用此技能可智能筛选优质选题、AI生成多版本文章，并一键自动适配格式发布至微信公众号、知乎、掘金等6大平台，轻松实现从创作到推送的全流程自动化，大幅提升多平台运营效率！",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "publishing-distribution"
+      ],
+      "license": null,
+      "status": "ok"
+    },
+    {
+      "id": "xiaohongshu-makeup/xiaohongshu-makeup",
+      "name": "xiaohongshu-makeup",
+      "dir": "xiaohongshu-makeup",
+      "path": "xiaohongshu-makeup/xiaohongshu-makeup/SKILL.md",
+      "display_name": "小红书美妆内容创作",
+      "category": "ecommerce",
+      "description": "自媒体创作者与电商运营在推广美妆护肤产品时，当需要创作或优化小红书笔记、生成AI配图提示词时，使用此技能可一键生成高转化爆款笔记、吸睛标题与精准标签，自动产出专业文生图提示词，轻松打造小红书爆款内容。",
+      "description_original": null,
+      "version": null,
+      "author": null,
+      "tags": [
+        "ecommerce"
+      ],
+      "license": null,
+      "status": "ok"
+    }
+  ]
+}
