@@ -1,8 +1,10 @@
 # 风虫智体
 
-> 一款面向 Windows 的多模态 AI 智能体桌面程序。把大语言模型与可执行工具结合，
-> 通过 **图形界面 / 命令行 / QQ 机器人 / 企业微信** 四种入口，让 AI 真正「动手做事」。
+> **主仓库（GitCode）**：https://gitcode.com/qq_26581133/FengchongAgent　|　**镜像（Gitee）**：https://gitee.com/firefoxxs/FengchongAgent
+> 🌟 觉得有用？给个 ⭐ Star！　|　📚 完整帮助见 [帮助.md](帮助.md)　|　📢 推广物料见 [promo/](promo/全平台推广文案.md)
 
+一款面向 Windows 的多模态 AI 智能体桌面程序。把大语言模型与可执行工具结合，
+**版本**：1.0　·　**联系人**：苦风　·　**QQ**：9767475　·　**邮箱**：firefoxxs@qq.com
 **版本**：1.0　·　**联系人**：苦风　·　**QQ**：9767475　·　**邮箱**：9767475@qq.com
 
 ---
@@ -99,4 +101,4 @@
 ## 📮 联系
 - 联系人：苦风
 - QQ：9767475
-- 邮箱：9767475@qq.com
+- 邮箱：firefoxxs@qq.com

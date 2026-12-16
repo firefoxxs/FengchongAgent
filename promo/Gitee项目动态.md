@@ -1,7 +1,8 @@
-# 📢 Gitee 项目动态（可直接粘贴发布）
+# 📢 项目动态（GitCode 主发 / Gitee 同步）
 
-> 用途：发布到 Gitee 仓库的「项目动态 / Release / 里程碑说明」。
+> 用途：发布到 GitCode 仓库的「Release（发行版）」，并同步到 Gitee。
 > 建议标题 + 正文一起复制，正文支持 Markdown。
+> **发布顺序：先发 GitCode（主阵地），再发 Gitee（辅助镜像）。**
 
 ---
 
@@ -9,11 +10,11 @@
 
 - **风虫智体正式开源：一个会"自己动手"的 AI 执行大脑**
 - FengchongAgent v1.0 首发 —— 超越对话，迈向执行
-- 让 AI 从"说"到"做"：风虫智体能力矩阵全公开
+- 让 AI 从"说"到"做"：风虫智体能力全景公开
 
 ---
 
-## 📄 动态正文（整段复制）
+## 📄 动态正文（整段复制，GitCode 与 Gitee 通用）
 
 ### 🚀 风虫智体（Fengchong Agent）v1.0.0 正式发布
 
@@ -27,8 +28,8 @@
 
 #### ✨ 本次发布包含
 
-- 📖 **项目愿景与定位**（`README.md`）：为什么大多数 AI 止步于"对话"，以及我如何跨越到"执行"。
-- 🧠 **完整能力矩阵**（`docs/capabilities.md`）：四大能力维度 + ReAct 决策逻辑详解。
+- 📖 **完整项目 README**：多模态能力、架构概览、快速开始、QQ/企微接入指南。
+- 📚 **使用帮助文档**（`帮助.md`）：配置说明、命令行指令、常见问题 FAQ。
 - 📢 **全平台推广物料**（`promo/`）：面向不同社区的文案与发布排期。
 - 🛠️ **部署与交付说明**（`DEPLOY_INSTRUCTIONS.md`）：从本地到上线的完整交付清单。
 
@@ -53,7 +54,8 @@
 感知 → 规划 → 工具调用 → 反馈 → 再规划（ReAct 闭环，失败自动纠错）
 ```
 
-完整细节见 `docs/capabilities.md`。
+四大入口：GUI（Dear ImGui）/ 命令行 / QQ 机器人 / 企业微信智能机器人。
+完整细节见仓库 `README.md` 与 `帮助.md`。
 
 ---
 
@@ -69,8 +71,9 @@
 
 #### 📎 快速链接
 
-- 🏠 仓库主页：`https://gitee.com/firefoxxs/FengchongAgent`
-- 🧠 能力矩阵：`docs/capabilities.md`
+- 🏠 **主仓库（GitCode）**：`https://gitcode.com/qq_26581133/FengchongAgent`
+- 🪞 镜像仓库（Gitee）：`https://gitee.com/firefoxxs/FengchongAgent`
+- 📚 使用帮助：`帮助.md`
 - 📢 推广文案：`promo/全平台推广文案.md`
 
 **MIT 协议 · 完全开源 · 欢迎围观与共建。**
@@ -79,9 +82,21 @@
 
 ---
 
-## ✅ 发布小贴士（给维护者）
+## ✅ 发布操作指引（给维护者）
 
-- Gitee 后台路径：仓库 → **「动态」/「发布(Release)」** → 新建。
-- 发布时建议**打一个 Tag**：`v1.0.0`，让版本可追溯。
-- 发布后，把这条动态的链接同步转发到朋友圈/QQ空间，配合 `promo/` 里的短文案，形成"动态 + 社交"双触点。
-- 后续每上一个新能力，就发一条"能力上新"动态，保持仓库活跃，利于 Gitee 算法推荐。
+### 第一步：GitCode 主发（主阵地）
+1. 打开：`https://gitcode.com/qq_26581133/FengchongAgent`
+2. 进入 **「发行版 / Release」** → 新建
+3. Tag 填 `v1.0.0`，标题与正文从上方复制
+4. 发布
+
+### 第二步：Gitee 同步（辅助）
+1. 打开：`https://gitee.com/firefoxxs/FengchongAgent`
+2. **「动态」/「发布(Release)」** → 新建，内容相同
+3. 发布
+
+### 第三步：社交触点
+把 GitCode 动态链接转发到朋友圈/QQ空间，配合 `promo/QQ微信群推广短消息.md` 里的短文案。
+
+### 后续节奏
+每上一个新能力，就发一条"能力上新"动态（GitCode 先发、Gitee 同步），保持仓库活跃，利于平台算法推荐。

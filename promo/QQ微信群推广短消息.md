@@ -1,6 +1,7 @@
 # 💬 QQ群 / 微信群 推广短消息（可直接复制）
 
 > 场景：开发者群、AI 交流群、技术社群。注意别刷屏，发 1 条即可，配仓库链接。
+> 主仓库：https://gitcode.com/qq_26581133/FengchongAgent （Gitee 有镜像）
 
 ---
 
@@ -10,12 +11,12 @@
 【开源分享】我做了一个"会自己动手"的 AI Agent —— 风虫智体
 别的 AI 只会嘴上建议你，它会真的去执行：
 · 编译 C/C++、跑测试、读错误日志、自动修 bug
-· 直接读写字母/Excel/PPT
+· 直接读写 Word/Excel/PPT
 · 接企业微信：订会议、发通知、管待办
 · 看屏幕做 UI 自动化、语音双向交互
 核心是 ReAct 决策闭环：拆任务 → 调工具 → 看反馈 → 失败自动重来
 MIT 开源，欢迎 Star / Issue / PR
-🔗 https://gitee.com/firefoxxs/FengchongAgent
+🔗 https://gitcode.com/qq_26581133/FengchongAgent
 ```
 
 ## 版本 B（效率/办公群 · 痛点范）
@@ -25,14 +26,14 @@ MIT 开源，欢迎 Star / Issue / PR
 一句话：它不止会聊天，会真的帮你干活。
 你让它"整理这份Excel并生成PPT发群里"，它会自己读表、清洗、做PPT、发通知，做完汇报结果。
 适合：想研究 Agent 的开发者 / 想搞办公自动化的打工人
-开源免费：https://gitee.com/firefoxxs/FengchongAgent
+开源免费：https://gitcode.com/qq_26581133/FengchongAgent
 ```
 
 ## 版本 C（30字极简版 · 适合评论区/签名档）
 
 ```
 我开源了风虫智体：一个会自己动手干活的AI，不是只会聊天的那种。
-https://gitee.com/firefoxxs/FengchongAgent
+https://gitcode.com/qq_26581133/FengchongAgent
 ```
 
 ---
