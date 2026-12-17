@@ -1,0 +1,364 @@
+{
+  "id": "drawio",
+  "python环境": "共享",
+  "依赖": [],
+  "候选命令": [
+    [
+      "{venv脚本}/cli-anything-drawio.exe"
+    ]
+  ],
+  "名称": "图表绘制",
+  "启用": true,
+  "命令": [
+    "{venv脚本}/cli-anything-drawio.exe"
+  ],
+  "备用命令": [
+    [
+      "cli-anything-drawio"
+    ]
+  ],
+  "导入检查": [],
+  "工作目录": ".",
+  "工具": {
+    "参数结构": {
+      "properties": {
+        "op": {
+          "description": "要执行的操作",
+          "enum": [
+            "project_new",
+            "project_open",
+            "project_save",
+            "project_info",
+            "project_xml",
+            "page_add",
+            "page_list",
+            "page_remove",
+            "page_rename",
+            "connect_add",
+            "connect_label",
+            "connect_list",
+            "connect_remove",
+            "connect_style",
+            "export_render"
+          ],
+          "type": "string"
+        },
+        "params": {
+          "description": "该 op 的参数",
+          "type": "object"
+        },
+        "project": {
+          "description": ".drawio 项目文件路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "project"
+      ],
+      "type": "object"
+    },
+    "名": "drawio",
+    "描述": "Draw.io 图表绘制工具。op 指定操作：project_new 新建图表 / project_open 打开项目 / project_save 保存项目 / project_info 查看项目信息 / project_xml 输出原始 XML / page_add 加页面 / page_list 列页面 / page_remove 删页面 / page_rename 改页面名 / connect_add 加连接线 / connect_label 改连接线标签 / connect_list 列连接线 / connect_remove 删连接线 / connect_style 设连接线样式 / export_render 导出图表。所有命令返回 JSON。\n必填参数：project 为 .drawio 项目文件路径；各 op 的其余参数放在 params 对象里。\n  project_new: 无（可选 params.preset, params.width, params.height）\n  project_open: 无\n  project_save: 无（可选 params.path）\n  project_info: 无\n  project_xml: 无\n  page_add: 无（可选 params.name, params.width, params.height）\n  page_list: 无\n  page_remove: params.index\n  page_rename: params.index, params.name\n  connect_add: params.source, params.target（可选 params.style, params.label, params.page）\n  connect_label: params.edge, params.label（可选 params.page）\n  connect_list: 无（可选 params.page）\n  connect_remove: params.edge（可选 params.page）\n  connect_style: params.edge, params.key, params.value（可选 params.page）\n  export_render: params.output（可选 params.format, params.page, params.scale, params.width, params.height, params.transparent, params.crop）",
+    "操作": {
+      "connect_add": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "connect",
+          "add",
+          "{params.source}",
+          "{params.target}",
+          "--style",
+          "{params.style|orthogonal}"
+        ],
+        "可选": [
+          {
+            "加": [
+              "-l",
+              "{params.label}"
+            ],
+            "当": "params.label"
+          },
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          }
+        ]
+      },
+      "connect_label": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "connect",
+          "label",
+          "{params.edge}",
+          "{params.label}"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          }
+        ]
+      },
+      "connect_list": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "connect",
+          "list"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          }
+        ]
+      },
+      "connect_remove": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "connect",
+          "remove",
+          "{params.edge}"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          }
+        ]
+      },
+      "connect_style": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "connect",
+          "style",
+          "{params.edge}",
+          "{params.key}",
+          "{params.value}"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          }
+        ]
+      },
+      "export_render": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "export",
+          "render",
+          "{params.output}",
+          "--format",
+          "{params.format|png}",
+          "--overwrite"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--page",
+              "{params.page}"
+            ],
+            "当": "params.page"
+          },
+          {
+            "加": [
+              "--scale",
+              "{params.scale}"
+            ],
+            "当": "params.scale"
+          },
+          {
+            "加": [
+              "--width",
+              "{params.width}"
+            ],
+            "当": "params.width"
+          },
+          {
+            "加": [
+              "--height",
+              "{params.height}"
+            ],
+            "当": "params.height"
+          },
+          {
+            "加": [
+              "--transparent"
+            ],
+            "当": "params.transparent"
+          },
+          {
+            "加": [
+              "--crop"
+            ],
+            "当": "params.crop"
+          }
+        ]
+      },
+      "page_add": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "page",
+          "add"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--name",
+              "{params.name}"
+            ],
+            "当": "params.name"
+          },
+          {
+            "加": [
+              "--width",
+              "{params.width}"
+            ],
+            "当": "params.width"
+          },
+          {
+            "加": [
+              "--height",
+              "{params.height}"
+            ],
+            "当": "params.height"
+          }
+        ]
+      },
+      "page_list": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "page",
+          "list"
+        ]
+      },
+      "page_remove": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "page",
+          "remove",
+          "{params.index}"
+        ]
+      },
+      "page_rename": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "page",
+          "rename",
+          "{params.index}",
+          "{params.name}"
+        ]
+      },
+      "project_info": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "project",
+          "info"
+        ]
+      },
+      "project_new": {
+        "参数": [
+          "--json",
+          "project",
+          "new",
+          "--preset",
+          "{params.preset|16:9}",
+          "-o",
+          "{project}"
+        ],
+        "可选": [
+          {
+            "加": [
+              "--width",
+              "{params.width}"
+            ],
+            "当": "params.width"
+          },
+          {
+            "加": [
+              "--height",
+              "{params.height}"
+            ],
+            "当": "params.height"
+          }
+        ]
+      },
+      "project_open": {
+        "参数": [
+          "--json",
+          "project",
+          "open",
+          "{project}"
+        ]
+      },
+      "project_save": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "project",
+          "save"
+        ],
+        "可选": [
+          {
+            "加": [
+              "{params.path}"
+            ],
+            "当": "params.path"
+          }
+        ]
+      },
+      "project_xml": {
+        "参数": [
+          "--json",
+          "--project",
+          "{project}",
+          "project",
+          "xml"
+        ]
+      }
+    },
+    "语义摘要": "流程图 图表绘制 drawio 页面 形状 连接线 导出 PNG PDF SVG"
+  },
+  "版本": "1.0.0",
+  "自动安装": false,
+  "超时秒": 60
+}

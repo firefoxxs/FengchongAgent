@@ -1,0 +1,208 @@
+{
+    "workspace_dir": "D:/C++/风虫智体/workspace",
+    "http": {
+        "host": "127.0.0.1",
+        "port": 18080,
+        "read_timeout_seconds": 600,
+        "session_idle_minutes": 60
+    },
+    "backends": [
+        {
+            "name": "local-llama",
+            "base_url": "http://localhost:8080/v1",
+            "api_key": "",
+            "model": "qwen2.5-7b-instruct",
+            "timeout_seconds": 1200
+        },
+        {
+            "name": "硅基流动",
+            "base_url": "https://api.siliconflow.cn/v1/",
+            "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "model": "zai-org/GLM-5.3-Flash",
+            "timeout_seconds": 300
+        }
+    ],
+    
+    "复杂任务模型": {
+        "启用": true,
+        "name": "硅基流动-复杂任务",
+        "base_url": "https://api.deepseek.com",
+        "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "model": "deepseek-flash",
+        "timeout_seconds": 300,
+        "max_rounds": 10,
+        "系统提示词": "你是一个资深软件工程师，请认真完成交付的编码和分析任务。直接给出结果，不要问问题。"
+    },
+    "语音模型": {
+        "启用": true,
+        "name": "voice",
+        "本地优先": true,
+        "本地启用": true,
+        "本地": {
+            "地址": "http://127.0.0.1:8011",
+            "tts语音": "af_sky",
+            "tts格式": "wav",
+            "tts语速": 1.0,
+            "timeout_seconds": 300
+        },
+        "云端": {
+            "地址": "https://api.siliconflow.cn/v1//uploads/audio/voice",
+            "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "tts模型": "Qwen/Qwen3-ASR-1.7B",
+            "stt模型": "whisper-1",
+            "tts语音": "zf_xiaobei",
+            "tts格式": "mp3"
+        }
+    },
+    "max_rounds": 40,
+    "tool_root": ".",
+
+    "tools": {
+        "read_file":       { "enabled": true,  "max_bytes": 98304 },
+        "write_file": {
+            "enabled": true,
+            "max_bytes": 983040
+        },
+        "list_directory": {
+            "enabled": true,
+            "max_entries": 200
+        },
+        "execute_command": {
+            "enabled": true,
+            "timeout_seconds": 30,
+            "max_output_bytes": 32768
+        },
+        "文档读写": { "enabled": true },
+        "屏幕控制": { "enabled": true }
+    },
+      "记忆": {
+        "启用": true,
+        "集合名": "风虫记忆",
+        "检索条数": 3,
+        "向量库地址": "http://127.0.0.1:6333"
+      },
+      "压缩": {
+        "启用": true,
+        "触发token": 8000,
+        "保留轮数": 8
+      },
+      "人格": {
+        "启用": true,
+        "文件路径": "人格档案.json"
+    },
+    "嵌入": {
+        "启用": true,
+        "地址": "http://127.0.0.1:8010",
+        "模型名": "Qwen3-Embedding-4B",
+        "维度": 2560
+      },
+    "QQ机器人": {
+        "启用": true,
+        "AppID": "1906518920",
+        "AppSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "企微智能机器人": {
+        "启用": true,
+        "BotID": "aibhFHv2hVMzU1ei-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "Secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "长连接地址": "wss://openws.work.weixin.qq.com",
+        "欢迎语": "你好，我是风虫智体，有什么可以帮你？"
+    },
+    "企微主动管理": {
+    "启用": true,
+      "授权用户ID": ["XiaoBoBo"],
+    "端点": {
+        "消息":   "https://qyapi.weixin.qq.com/mcp/v2/bot/msg?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-Q",
+        "邮件":   "https://qyapi.weixin.qq.com/mcp/v2/bot/mail?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "文档":   "https://qyapi.weixin.qq.com/mcp/v2/bot/doc?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-ESnXWdt9GkidbpQ",
+        "待办":   "https://qyapi.weixin.qq.com/mcp/v2/bot/todo?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-LND4sgV9QLrf0Q",
+        "日程":   "https://qyapi.weixin.qq.com/mcp/v2/bot/schedule?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "会议":   "https://qyapi.weixin.qq.com/mcp/v2/bot/meeting?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-EXXHCyjxVJyzK1GPkMCCg",
+        "微盘":   "https://qyapi.weixin.qq.com/mcp/v2/bot/disk?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "通讯录": "https://qyapi.weixin.qq.com/mcp/v2/bot/contact?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-dvdgEMutA"
+      }
+    },
+    "计划任务": {
+        "启用": true,
+        "存储文件": "计划任务.json",
+        "调度间隔秒": 1,
+        "默认最大轮次": 8
+    },
+    "命令策略": {
+        "启用": true,
+        "不允许关键字": ["format", "diskpart", "bcdedit", "shutdown", "rmdir /s", "rd /s",
+                         "del /s", "del /f /s", "remove-item -recurse", "rm -rf",
+                         "reg delete", "netsh firewall", "sfc /scannow", "cipher /w", "mkfs", "deltree"],
+        "需确认关键字": ["reg", "net ", "taskkill", "del ", "rd ",
+                         "remove-item", "rm ", "sc ", "setx", "wmic",
+                         "netsh", "icacls", "cacls", "takeown", "attrib", "move ", "ren "],
+        "确认超时秒": 30
+    },
+    "知识库": {
+        "启用": true,
+        "集合名": "风虫知识",
+        "检索条数": 5,
+        "分块大小": 512,
+        "分块重叠": 50,
+        "混合权重": 0.7,
+        "自动注入": true,
+        "注入条数": 3,
+        "知识库目录": "knowledge",
+        "PDF解析命令": "pdftotext -layout {输入} {输出}"
+    },
+    "网页": {
+        "启用": true,
+        "账号名": "默认",
+        "快照元素上限": 40,
+        "快照含正文": false,
+        "快照摘要字数": 300,
+        "快照正文字数": 4000,
+        "自动快照": true,
+        "人工判定毫秒": 3000,
+        "站点白名单": []
+  },
+    "邮箱管家": {
+    "启用": true,
+    "默认草稿": true,
+    "每日发送上限": 20,
+    "台账文件": "邮箱台账.json",
+    "账户": [
+      {
+        "名称": "QQ",
+        "启用": false,
+        "邮箱地址": "9767475@qq.com",
+        "显示名": "风虫智体",
+        "授权码": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "收信协议": "IMAP",
+        "收信主机": "imap.qq.com",
+        "收信端口": 993,
+        "SMTP主机": "smtp.qq.com",
+        "SMTP端口": 465,
+        "收件箱": "INBOX",
+        "轮询间隔秒": 300,
+        "自动回复白名单": [""]
+      },
+      {
+        "名称": "163",
+        "启用": true,
+        "邮箱地址": "firefoxxs@163.com",
+        "显示名": "风虫智体",
+        "授权码": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "收信协议": "POP3",
+        "收信主机": "pop.163.com",
+        "收信端口": 995,
+        "SMTP主机": "smtp.163.com",
+        "SMTP端口": 465,
+        "收件箱": "INBOX",
+        "轮询间隔秒": 600,
+        "自动回复白名单": []
+      }
+    ]
+  },
+    "插件": {
+      "启用": true,
+      "插件目录": "plugins",
+      "允许自动安装": false,
+    "运行时": {"python": "D:/python313/python.exe"}
+    }
+}

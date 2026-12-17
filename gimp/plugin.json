@@ -1,0 +1,83 @@
+{
+  "id": "gimp",
+  "python环境": "共享",
+  "依赖": ["cli-anything-gimp"],
+  "导入检查": ["cli_anything.gimp"],
+  "自动安装": true,
+  "候选命令": [
+    ["{python}", "-m", "cli_anything.gimp"]
+  ],
+  "名称": "图像编辑",
+  "版本": "1.0.0",
+  "启用": true,
+  "命令": ["python", "-m", "cli_anything.gimp"],
+  "备用命令": [["cli-anything-gimp"]],
+  "超时秒": 60,
+  "工作目录": ".",
+  "工具": {
+    "名": "gimp",
+    "描述": "图像编辑工具（Pillow 引擎）。op 指定操作：project_new 新建项目 / layer_add 从文件加图层 / filter_add 加滤镜 / draw_text 写文字 / export 导出图片 / layer_list 列图层。所有命令返回 JSON。\n必填参数：project 为项目 JSON 路径；各 op 的其余参数放在 params 对象里。\n  project_new: params.width, params.height（可选 params.background）\n  layer_add: params.path（可选 params.name）\n  filter_add: params.name（可选 params.layer, params.param_text）\n  draw_text: params.text（可选 params.x/y/size/color）\n  export: params.output（可选 params.preset, params.quality）\n  layer_list: 无",
+    "语义摘要": "图像编辑 修图 滤镜 图层 导出 PNG JPEG 图片",
+    "参数结构": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": ["project_new", "layer_add", "filter_add", "draw_text", "export", "layer_list"],
+          "description": "要执行的操作"
+        },
+        "project": { "type": "string", "description": "项目 JSON 文件路径" },
+        "params":  { "type": "object", "description": "该 op 的参数" }
+      },
+      "required": ["op", "project"]
+    },
+    "操作": {
+      "project_new": {
+        "参数": ["--json", "project", "new",
+                 "--width", "{params.width|1920}",
+                 "--height", "{params.height|1080}",
+                 "-o", "{project}"],
+        "可选": [
+          { "当": "params.background", "加": ["-bg", "{params.background}"] }
+        ]
+      },
+      "layer_add": {
+        "参数": ["--json", "--project", "{project}",
+                 "layer", "add-from-file", "{params.path}"],
+        "可选": [
+          { "当": "params.name", "加": ["--name", "{params.name}"] }
+        ]
+      },
+      "filter_add": {
+        "参数": ["--json", "--project", "{project}",
+                 "filter", "add", "{params.name}"],
+        "可选": [
+          { "当": "params.layer", "加": ["--layer", "{params.layer|0}"] },
+          { "当": "params.param_text", "加": ["--param", "{params.param_text}"] }
+        ]
+      },
+      "draw_text": {
+        "参数": ["--json", "--project", "{project}",
+                 "draw", "text", "--layer", "{params.layer|0}",
+                 "--text", "{params.text}"],
+        "可选": [
+          { "当": "params.x", "加": ["--x", "{params.x}"] },
+          { "当": "params.y", "加": ["--y", "{params.y}"] },
+          { "当": "params.size", "加": ["--size", "{params.size}"] },
+          { "当": "params.color", "加": ["--color", "{params.color}"] }
+        ]
+      },
+      "export": {
+        "参数": ["--json", "--project", "{project}",
+                 "export", "render", "{params.output}",
+                 "--preset", "{params.preset|png}", "--overwrite"],
+        "可选": [
+          { "当": "params.quality", "加": ["--quality", "{params.quality}"] }
+        ]
+      },
+      "layer_list": {
+        "参数": ["--json", "--project", "{project}", "layer", "list"]
+      }
+    }
+  }
+}

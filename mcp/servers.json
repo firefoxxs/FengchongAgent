@@ -1,0 +1,29 @@
+{
+  "服务器": [
+    {
+      "id": "filesystem",
+      "名称": "本地文件系统",
+      "传输": "stdio",
+      "启用": false,
+      "命令": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "./plugins/mcp"],
+      "工作目录": ".",
+      "超时秒": 30,
+      "工具前缀": "mcp_fs_",
+      "排除": [],
+      "语义摘要": {
+        "read_file": "MCP 文件系统：读取文件",
+        "write_file": "MCP 文件系统：写入文件"
+      }
+    },
+    {
+      "id": "wecom",
+      "名称": "企业微信消息",
+      "传输": "http",
+      "启用": false,
+      "地址": "https://qyapi.weixin.qq.com/mcp/v2/bot/msg?apikey=yOKewClAX4kI8XpxtOn-QYKrF6Kk6i2VbVlQhXcl9xUYNfidDECQFiX3hAW2A4fYsSSiZMCsFu7k7L__OmMK6A",
+      "头": {},
+      "超时秒": 60,
+      "工具前缀": "mcp_wecom_"
+    }
+  ]
+}
