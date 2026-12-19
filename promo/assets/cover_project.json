@@ -1,0 +1,23 @@
+{
+  "width": 1280,
+  "height": 720,
+  "background": [
+    255,
+    255,
+    255
+  ],
+  "layers": [
+    {
+      "name": "bg",
+      "path": "FengchongAgent_Ready/promo/assets/base.png",
+      "opacity": 255,
+      "visible": true
+    },
+    {
+      "name": "overlay",
+      "path": "FengchongAgent_Ready/promo/assets/overlay.png",
+      "opacity": 255,
+      "visible": true
+    }
+  ]
+}
