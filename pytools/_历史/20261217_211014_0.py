@@ -1,0 +1,10 @@
+import sys, os, platform
+print("=== 基础输出测试 ===")
+print("中文输出：你好，世界！emoji：🐍✅")
+print("sys.version:", sys.version)
+print("sys.executable:", sys.executable)
+print("python:", platform.python_version())
+print("platform:", platform.platform())
+print("os.getcwd():", os.getcwd())
+print("默认递归限制:", sys.getrecursionlimit())
+print("环境变量示例 PATH 前80字符:", os.environ.get("PATH","")[:80])

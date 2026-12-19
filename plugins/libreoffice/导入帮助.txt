@@ -1,0 +1,538 @@
+
+===== (root) --help =====
+Usage: python -m cli_anything.libreoffice [OPTIONS] [COMMAND] [ARGS]...
+
+  LibreOffice CLI -- Stateful document editing from the command line.
+
+  Run without a subcommand to enter interactive REPL mode.
+
+Options:
+  --json          Output as JSON
+  --project TEXT  Path to .lo-cli.json project file
+  --help          Show this message and exit.
+
+Commands:
+  calc      Calc (spreadsheet) commands.
+  document  Document management commands.
+  export    Export/render commands.
+  impress   Impress (presentation) commands.
+  repl      Start interactive REPL session.
+  session   Session management commands.
+  style     Style management commands.
+  writer    Writer (word processor) commands.
+
+
+===== calc --help =====
+Usage: python -m cli_anything.libreoffice calc [OPTIONS] COMMAND [ARGS]...
+
+  Calc (spreadsheet) commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add-sheet     Add a new sheet.
+  get-cell      Get a cell value.
+  list-sheets   List all sheets.
+  remove-sheet  Remove a sheet by index.
+  rename-sheet  Rename a sheet.
+  set-cell      Set a cell value.
+
+
+===== document --help =====
+Usage: python -m cli_anything.libreoffice document [OPTIONS] COMMAND [ARGS]...
+
+  Document management commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  info      Show document information.
+  json      Print raw project JSON.
+  new       Create a new document.
+  open      Open an existing project file.
+  profiles  List available page profiles.
+  save      Save the current document.
+
+
+===== export --help =====
+Usage: python -m cli_anything.libreoffice export [OPTIONS] COMMAND [ARGS]...
+
+  Export/render commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  preset-info  Show preset details.
+  presets      List export presets.
+  render       Export the document to a file.
+
+
+===== impress --help =====
+Usage: python -m cli_anything.libreoffice impress [OPTIONS] COMMAND [ARGS]...
+
+  Impress (presentation) commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add-element   Add an element to a slide.
+  add-slide     Add a slide to the presentation.
+  list-slides   List all slides.
+  remove-slide  Remove a slide by index.
+  set-content   Update a slide's title and/or content.
+
+
+===== repl --help =====
+Usage: python -m cli_anything.libreoffice repl [OPTIONS]
+
+  Start interactive REPL session.
+
+Options:
+  --project TEXT
+  --help          Show this message and exit.
+
+
+===== session --help =====
+Usage: python -m cli_anything.libreoffice session [OPTIONS] COMMAND [ARGS]...
+
+  Session management commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  history  Show undo history.
+  redo     Redo the last undone operation.
+  status   Show session status.
+  undo     Undo the last operation.
+
+
+===== style --help =====
+Usage: python -m cli_anything.libreoffice style [OPTIONS] COMMAND [ARGS]...
+
+  Style management commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  apply   Apply a style to a content item (Writer only).
+  create  Create a new style.
+  list    List all styles.
+  modify  Modify an existing style.
+  remove  Remove a style.
+
+
+===== writer --help =====
+Usage: python -m cli_anything.libreoffice writer [OPTIONS] COMMAND [ARGS]...
+
+  Writer (word processor) commands.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add-heading     Add a heading to the document.
+  add-list        Add a list to the document.
+  add-page-break  Add a page break.
+  add-paragraph   Add a paragraph to the document.
+  add-table       Add a table to the document.
+  list            List all content items.
+  remove          Remove a content item by index.
+  set-text        Set the text of a content item.
+
+
+===== calc add-sheet --help =====
+Usage: python -m cli_anything.libreoffice calc add-sheet [OPTIONS]
+
+  Add a new sheet.
+
+Options:
+  -n, --name TEXT         Sheet name
+  -p, --position INTEGER  Insert position
+  --help                  Show this message and exit.
+
+
+===== calc get-cell --help =====
+Usage: python -m cli_anything.libreoffice calc get-cell [OPTIONS] REF
+
+  Get a cell value.
+
+Options:
+  -s, --sheet INTEGER  Sheet index
+  --help               Show this message and exit.
+
+
+===== calc list-sheets --help =====
+Usage: python -m cli_anything.libreoffice calc list-sheets 
+           [OPTIONS]
+
+  List all sheets.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== calc remove-sheet --help =====
+Usage: python -m cli_anything.libreoffice calc remove-sheet 
+           [OPTIONS] INDEX
+
+  Remove a sheet by index.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== calc rename-sheet --help =====
+Usage: python -m cli_anything.libreoffice calc rename-sheet 
+           [OPTIONS] INDEX NAME
+
+  Rename a sheet.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== calc set-cell --help =====
+Usage: python -m cli_anything.libreoffice calc set-cell [OPTIONS] REF VALUE
+
+  Set a cell value.
+
+Options:
+  --type TEXT          Cell type: string, float
+  -s, --sheet INTEGER  Sheet index
+  --formula TEXT       Cell formula
+  --help               Show this message and exit.
+
+
+===== document info --help =====
+Usage: python -m cli_anything.libreoffice document info [OPTIONS]
+
+  Show document information.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== document json --help =====
+Usage: python -m cli_anything.libreoffice document json [OPTIONS]
+
+  Print raw project JSON.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== document new --help =====
+Usage: python -m cli_anything.libreoffice document new [OPTIONS]
+
+  Create a new document.
+
+Options:
+  --type [writer|calc|impress]  Document type
+  -n, --name TEXT               Document name
+  -p, --profile TEXT            Page profile
+  -o, --output TEXT             Save path
+  --help                        Show this message and exit.
+
+
+===== document open --help =====
+Usage: python -m cli_anything.libreoffice document open [OPTIONS] PATH
+
+  Open an existing project file.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== document profiles --help =====
+Usage: python -m cli_anything.libreoffice document profiles 
+           [OPTIONS]
+
+  List available page profiles.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== document save --help =====
+Usage: python -m cli_anything.libreoffice document save [OPTIONS] [PATH]
+
+  Save the current document.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== export preset-info --help =====
+Usage: python -m cli_anything.libreoffice export preset-info 
+           [OPTIONS] NAME
+
+  Show preset details.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== export presets --help =====
+Usage: python -m cli_anything.libreoffice export presets [OPTIONS]
+
+  List export presets.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== export render --help =====
+Usage: python -m cli_anything.libreoffice export render [OPTIONS] OUTPUT_PATH
+
+  Export the document to a file.
+
+Options:
+  -p, --preset TEXT  Export preset
+  --overwrite        Overwrite existing file
+  --help             Show this message and exit.
+
+
+===== impress add-element --help =====
+Usage: python -m cli_anything.libreoffice impress add-element 
+           [OPTIONS] SLIDE_INDEX
+
+  Add an element to a slide.
+
+Options:
+  --type TEXT        Element type
+  -t, --text TEXT    Element text
+  --x TEXT           X position
+  --y TEXT           Y position
+  -w, --width TEXT   Width
+  -h, --height TEXT  Height
+  --help             Show this message and exit.
+
+
+===== impress add-slide --help =====
+Usage: python -m cli_anything.libreoffice impress add-slide 
+           [OPTIONS]
+
+  Add a slide to the presentation.
+
+Options:
+  -t, --title TEXT        Slide title
+  -c, --content TEXT      Slide content
+  -p, --position INTEGER  Insert position
+  --help                  Show this message and exit.
+
+
+===== impress list-slides --help =====
+Usage: python -m cli_anything.libreoffice impress list-slides 
+           [OPTIONS]
+
+  List all slides.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== impress remove-slide --help =====
+Usage: python -m cli_anything.libreoffice impress remove-slide 
+           [OPTIONS] INDEX
+
+  Remove a slide by index.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== impress set-content --help =====
+Usage: python -m cli_anything.libreoffice impress set-content 
+           [OPTIONS] INDEX
+
+  Update a slide's title and/or content.
+
+Options:
+  -t, --title TEXT    New title
+  -c, --content TEXT  New content
+  --help              Show this message and exit.
+
+
+===== session history --help =====
+Usage: python -m cli_anything.libreoffice session history [OPTIONS]
+
+  Show undo history.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== session redo --help =====
+Usage: python -m cli_anything.libreoffice session redo [OPTIONS]
+
+  Redo the last undone operation.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== session status --help =====
+Usage: python -m cli_anything.libreoffice session status [OPTIONS]
+
+  Show session status.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== session undo --help =====
+Usage: python -m cli_anything.libreoffice session undo [OPTIONS]
+
+  Undo the last operation.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== style apply --help =====
+Usage: python -m cli_anything.libreoffice style apply [OPTIONS] STYLE_NAME
+                                                      CONTENT_INDEX
+
+  Apply a style to a content item (Writer only).
+
+Options:
+  --help  Show this message and exit.
+
+
+===== style create --help =====
+Usage: python -m cli_anything.libreoffice style create [OPTIONS] NAME
+
+  Create a new style.
+
+Options:
+  --family [paragraph|text]  Style family
+  --parent TEXT              Parent style name
+  -p, --prop TEXT            Property: key=value
+  --help                     Show this message and exit.
+
+
+===== style list --help =====
+Usage: python -m cli_anything.libreoffice style list [OPTIONS]
+
+  List all styles.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== style modify --help =====
+Usage: python -m cli_anything.libreoffice style modify [OPTIONS] NAME
+
+  Modify an existing style.
+
+Options:
+  -p, --prop TEXT  Property: key=value
+  --help           Show this message and exit.
+
+
+===== style remove --help =====
+Usage: python -m cli_anything.libreoffice style remove [OPTIONS] NAME
+
+  Remove a style.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== writer add-heading --help =====
+Usage: python -m cli_anything.libreoffice writer add-heading 
+           [OPTIONS]
+
+  Add a heading to the document.
+
+Options:
+  -t, --text TEXT         Heading text
+  -l, --level INTEGER     Heading level (1-6)
+  -p, --position INTEGER  Insert position
+  --help                  Show this message and exit.
+
+
+===== writer add-list --help =====
+Usage: python -m cli_anything.libreoffice writer add-list [OPTIONS]
+
+  Add a list to the document.
+
+Options:
+  -i, --items TEXT         List items
+  --style [bullet|number]  List style
+  -p, --position INTEGER   Insert position
+  --help                   Show this message and exit.
+
+
+===== writer add-page-break --help =====
+Usage: python -m cli_anything.libreoffice writer add-page-break 
+           [OPTIONS]
+
+  Add a page break.
+
+Options:
+  -p, --position INTEGER  Insert position
+  --help                  Show this message and exit.
+
+
+===== writer add-paragraph --help =====
+Usage: python -m cli_anything.libreoffice writer add-paragraph 
+           [OPTIONS]
+
+  Add a paragraph to the document.
+
+Options:
+  -t, --text TEXT                 Paragraph text
+  -p, --position INTEGER          Insert position
+  --font-size TEXT                Font size (e.g. 12pt)
+  --bold                          Bold text
+  --italic                        Italic text
+  --alignment [left|center|right|justify]
+  --help                          Show this message and exit.
+
+
+===== writer add-table --help =====
+Usage: python -m cli_anything.libreoffice writer add-table 
+           [OPTIONS]
+
+  Add a table to the document.
+
+Options:
+  -r, --rows INTEGER      Number of rows
+  -c, --cols INTEGER      Number of columns
+  -p, --position INTEGER  Insert position
+  --help                  Show this message and exit.
+
+
+===== writer list --help =====
+Usage: python -m cli_anything.libreoffice writer list [OPTIONS]
+
+  List all content items.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== writer remove --help =====
+Usage: python -m cli_anything.libreoffice writer remove [OPTIONS] INDEX
+
+  Remove a content item by index.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== writer set-text --help =====
+Usage: python -m cli_anything.libreoffice writer set-text [OPTIONS] INDEX TEXT
+
+  Set the text of a content item.
+
+Options:
+  --help  Show this message and exit.
+

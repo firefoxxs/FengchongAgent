@@ -1,0 +1,285 @@
+
+===== (root) --help =====
+Usage: cli-anything-drawio [OPTIONS] [COMMAND] [ARGS]...
+
+  Draw.io CLI ¡ª Diagram creation from the command line.
+
+  A stateful CLI for manipulating draw.io diagram files. Designed for AI
+  agents and power users.
+
+  Run without a subcommand to enter interactive REPL mode.
+
+Options:
+  --json          Output in JSON format
+  --session TEXT  Session ID to use/resume
+  --project TEXT  Open a project file
+  --help          Show this message and exit.
+
+Commands:
+  connect  Connector operations: add, remove, style.
+  export   Export operations: render to PNG, PDF, SVG.
+  page     Page operations: add, remove, rename, list.
+  project  Project management: new, open, save, info.
+  repl     Start an interactive REPL session.
+  session  Session management: status, undo, redo.
+  shape    Shape operations: add, remove, move, resize, style.
+
+
+===== connect --help =====
+Usage: cli-anything-drawio connect [OPTIONS] COMMAND [ARGS]...
+
+  Connector operations: add, remove, style.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add     Add a connector between two shapes.
+  label   Update a connector's label.
+  list    List all connectors on a page.
+  remove  Remove a connector by ID.
+  style   Set a style property on a connector.
+  styles  List available edge styles.
+
+
+===== connect add --help =====
+Usage: cli-anything-drawio connect add [OPTIONS] SOURCE_ID TARGET_ID
+
+  Add a connector between two shapes.
+
+Options:
+  --style [straight|orthogonal|curved|entity-relation]
+                                  Edge style
+  -l, --label TEXT                Edge label
+  --page INTEGER                  Page index
+  --help                          Show this message and exit.
+
+
+===== connect label --help =====
+Usage: cli-anything-drawio connect label [OPTIONS] EDGE_ID LABEL
+
+  Update a connector's label.
+
+Options:
+  --page INTEGER  Page index
+  --help          Show this message and exit.
+
+
+===== connect list --help =====
+Usage: cli-anything-drawio connect list [OPTIONS]
+
+  List all connectors on a page.
+
+Options:
+  --page INTEGER  Page index
+  --help          Show this message and exit.
+
+
+===== connect remove --help =====
+Usage: cli-anything-drawio connect remove [OPTIONS] EDGE_ID
+
+  Remove a connector by ID.
+
+Options:
+  --page INTEGER  Page index
+  --help          Show this message and exit.
+
+
+===== connect style --help =====
+Usage: cli-anything-drawio connect style [OPTIONS] EDGE_ID KEY VALUE
+
+  Set a style property on a connector.
+
+Options:
+  --page INTEGER  Page index
+  --help          Show this message and exit.
+
+
+===== connect styles --help =====
+Usage: cli-anything-drawio connect styles [OPTIONS]
+
+  List available edge styles.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== export --help =====
+Usage: cli-anything-drawio export [OPTIONS] COMMAND [ARGS]...
+
+  Export operations: render to PNG, PDF, SVG.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  formats  List available export formats.
+  render   Export the diagram to a file.
+
+
+===== export formats --help =====
+Usage: cli-anything-drawio export formats [OPTIONS]
+
+  List available export formats.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== export render --help =====
+Usage: cli-anything-drawio export render [OPTIONS] OUTPUT_PATH
+
+  Export the diagram to a file.
+
+Options:
+  -f, --format [png|pdf|svg|vsdx|xml]
+                                  Output format
+  --page INTEGER                  Page index to export
+  --scale FLOAT                   Scale factor
+  --width INTEGER                 Output width (PNG)
+  --height INTEGER                Output height (PNG)
+  --transparent                   Transparent background (PNG)
+  --crop                          Crop to content
+  --overwrite                     Overwrite existing file
+  --help                          Show this message and exit.
+
+
+===== page --help =====
+Usage: cli-anything-drawio page [OPTIONS] COMMAND [ARGS]...
+
+  Page operations: add, remove, rename, list.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add     Add a new page.
+  list    List all pages.
+  remove  Remove a page by index.
+  rename  Rename a page.
+
+
+===== page add --help =====
+Usage: cli-anything-drawio page add [OPTIONS]
+
+  Add a new page.
+
+Options:
+  --name TEXT       Page name
+  --width INTEGER   Page width
+  --height INTEGER  Page height
+  --help            Show this message and exit.
+
+
+===== page list --help =====
+Usage: cli-anything-drawio page list [OPTIONS]
+
+  List all pages.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== page remove --help =====
+Usage: cli-anything-drawio page remove [OPTIONS] PAGE_INDEX
+
+  Remove a page by index.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== page rename --help =====
+Usage: cli-anything-drawio page rename [OPTIONS] PAGE_INDEX NAME
+
+  Rename a page.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== project --help =====
+Usage: cli-anything-drawio project [OPTIONS] COMMAND [ARGS]...
+
+  Project management: new, open, save, info.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  info     Show detailed project information.
+  new      Create a new blank diagram.
+  open     Open an existing .drawio project file.
+  presets  List available page size presets.
+  save     Save the current project.
+  xml      Print the raw XML of the current project.
+
+
+===== project info --help =====
+Usage: cli-anything-drawio project info [OPTIONS]
+
+  Show detailed project information.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== project new --help =====
+Usage: cli-anything-drawio project new [OPTIONS]
+
+  Create a new blank diagram.
+
+Options:
+  --preset [16:9|4:3|a3|a4|custom|letter|square]
+                                  Page size preset
+  --width INTEGER                 Custom page width
+  --height INTEGER                Custom page height
+  -o, --output TEXT               Save the new project to this path
+  --help                          Show this message and exit.
+
+
+===== project open --help =====
+Usage: cli-anything-drawio project open [OPTIONS] PATH
+
+  Open an existing .drawio project file.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== project presets --help =====
+Usage: cli-anything-drawio project presets [OPTIONS]
+
+  List available page size presets.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== project save --help =====
+Usage: cli-anything-drawio project save [OPTIONS] [PATH]
+
+  Save the current project.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== project xml --help =====
+Usage: cli-anything-drawio project xml [OPTIONS]
+
+  Print the raw XML of the current project.
+
+Options:
+  --help  Show this message and exit.
+
+
+===== repl --help =====
+Usage: cli-anything-drawio repl [OPTIONS]
+
+  Start an interactive REPL session.
+
+Options:
+  --project TEXT  Open a project on start
+  --help          Show this message and exit.
+

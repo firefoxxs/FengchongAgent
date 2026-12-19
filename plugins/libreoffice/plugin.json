@@ -1,0 +1,326 @@
+{
+  "id": "libreoffice",
+  "名称": "LibreOffice 文档工具",
+  "启用": true,
+  "超时秒": 120,
+  "工作目录": ".",
+  "命令": ["{python}", "-m", "cli_anything.libreoffice"],
+  "备用命令": [],
+  "候选命令": [
+    ["{python}", "-m", "cli_anything.libreoffice"]
+  ],
+  "python环境": "共享",
+  "依赖": [],
+  "导入检查": ["cli_anything.libreoffice"],
+  "自动安装": false,
+  "路径参数": ["project", "path", "output", "output_path"],
+  "工具": {
+    "名": "libreoffice",
+    "描述": "通过 LibreOffice CLI 创建、编辑、导出 Writer/Calc/Impress 文档。每步用 --project 指定 .lo-cli.json 项目文件（document_new/open/profiles、export presets/preset-info 除外）。",
+    "语义摘要": "LibreOffice 文档工具：操作 Writer 文档、Calc 表格、Impress 演示文稿，支持新建/打开/保存项目、增删改文本表格幻灯片样式、导出 ODF/PDF/DOCX/XLSX/PPTX 等文件。",
+    "op参数": "op",
+    "透传标准输入": false,
+    "参数结构": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "要执行的操作",
+          "enum": [
+            "calc_add_sheet", "calc_get_cell", "calc_list_sheets",
+            "calc_remove_sheet", "calc_rename_sheet", "calc_set_cell",
+            "document_new", "document_open", "document_info",
+            "document_json", "document_profiles", "document_save",
+            "export_presets", "export_preset_info", "export_render",
+            "impress_add_element", "impress_add_slide", "impress_list_slides",
+            "impress_remove_slide", "impress_set_content",
+            "session_history", "session_redo", "session_status", "session_undo",
+            "style_apply", "style_create", "style_list",
+            "style_modify", "style_remove",
+            "writer_add_heading", "writer_add_list", "writer_add_page_break",
+            "writer_add_paragraph", "writer_add_table",
+            "writer_list", "writer_remove", "writer_set_text"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "操作参数；未列为必填的字段按需传入，不用的字段不要传",
+          "properties": {
+            "project": { "type": "string", "description": "项目文件路径（.lo-cli.json）；除 document_new/document_open/document_profiles/export_presets/export_preset_info 外必填" },
+            "doc_type": { "type": "string", "description": "新建文档类型（document_new）", "enum": ["writer", "calc", "impress"] },
+            "doc_name": { "type": "string", "description": "文档名称（document_new）" },
+            "profile": { "type": "string", "description": "页面配置名（document_new）" },
+            "output": { "type": "string", "description": "新文档保存路径（document_new）" },
+            "path": { "type": "string", "description": "文件路径：document_open 要打开的项目文件，或 document_save 另存路径" },
+            "output_path": { "type": "string", "description": "导出文件输出路径（export_render），如 report.pdf / report.odt / budget.xlsx" },
+            "preset": { "type": "string", "description": "导出预设名（export_render/export_preset_info）；可先用 export_presets 查询" },
+            "overwrite": { "type": "boolean", "description": "export_render 时覆盖已存在文件；仅在需要覆盖时传 true，不需要时不要传该字段" },
+            "sheet_name": { "type": "string", "description": "工作表名称（calc_add_sheet / calc_rename_sheet 的新名称）" },
+            "sheet": { "type": "integer", "description": "工作表索引（从 0 开始）" },
+            "position": { "type": "integer", "description": "插入位置索引（从 0 开始）" },
+            "ref": { "type": "string", "description": "单元格引用，如 A1、B2" },
+            "value": { "type": "string", "description": "单元格的值" },
+            "cell_type": { "type": "string", "description": "单元格值类型（calc_set_cell）", "enum": ["string", "float"] },
+            "formula": { "type": "string", "description": "单元格公式（calc_set_cell）" },
+            "index": { "type": "integer", "description": "索引：calc_remove_sheet/calc_rename_sheet 为工作表索引；impress_remove_slide/impress_set_content 为幻灯片索引；writer_remove/writer_set_text 为内容项索引；style_apply 为内容项索引" },
+            "slide_index": { "type": "integer", "description": "impress_add_element 的目标幻灯片索引（从 0 开始）" },
+            "title": { "type": "string", "description": "标题（impress_add_slide / impress_set_content）" },
+            "content": { "type": "string", "description": "内容（impress_add_slide / impress_set_content）" },
+            "element_type": { "type": "string", "description": "元素类型（impress_add_element），如 text" },
+            "text": { "type": "string", "description": "文本内容：writer_add_paragraph / writer_add_heading / impress_add_element 的文本，或 writer_set_text 的新文本" },
+            "x": { "type": "string", "description": "X 位置（impress_add_element），带单位字符串如 1in" },
+            "y": { "type": "string", "description": "Y 位置（impress_add_element）" },
+            "width": { "type": "string", "description": "宽度（impress_add_element）" },
+            "height": { "type": "string", "description": "高度（impress_add_element）" },
+            "level": { "type": "integer", "description": "标题级别 1-6（writer_add_heading）" },
+            "items": { "type": "string", "description": "列表项文本（writer_add_list）" },
+            "list_style": { "type": "string", "description": "列表样式（writer_add_list）", "enum": ["bullet", "number"] },
+            "font_size": { "type": "string", "description": "字号（writer_add_paragraph），如 12pt" },
+            "bold": { "type": "boolean", "description": "加粗（writer_add_paragraph）；需要时传 true，不需要时不要传" },
+            "italic": { "type": "boolean", "description": "斜体（writer_add_paragraph）；需要时传 true，不需要时不要传" },
+            "alignment": { "type": "string", "description": "对齐方式（writer_add_paragraph）", "enum": ["left", "center", "right", "justify"] },
+            "rows": { "type": "integer", "description": "行数（writer_add_table）" },
+            "cols": { "type": "integer", "description": "列数（writer_add_table）" },
+            "style_name": { "type": "string", "description": "样式名（style_apply/create/modify/remove）" },
+            "family": { "type": "string", "description": "样式族（style_create）", "enum": ["paragraph", "text"] },
+            "parent": { "type": "string", "description": "父样式名（style_create）" },
+            "prop": { "type": "string", "description": "样式属性 key=value（style_create/style_modify），如 bold=true" }
+          }
+        }
+      },
+      "required": ["op"]
+    },
+    "操作": {
+      "calc_add_sheet": {
+        "描述": "在表格文档中新增一个工作表",
+        "参数": ["--json", "--project", "{params.project}", "calc", "add-sheet"],
+        "可选": [
+          { "当": "params.sheet_name", "加": ["--name", "{params.sheet_name}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "calc_get_cell": {
+        "描述": "读取单元格的值",
+        "参数": ["--json", "--project", "{params.project}", "calc", "get-cell", "{params.ref}"],
+        "可选": [
+          { "当": "params.sheet", "加": ["--sheet", "{params.sheet}"] }
+        ]
+      },
+      "calc_list_sheets": {
+        "描述": "列出所有工作表",
+        "参数": ["--json", "--project", "{params.project}", "calc", "list-sheets"]
+      },
+      "calc_remove_sheet": {
+        "描述": "按索引删除工作表",
+        "参数": ["--json", "--project", "{params.project}", "calc", "remove-sheet", "{params.index}"]
+      },
+      "calc_rename_sheet": {
+        "描述": "按索引重命名工作表",
+        "参数": ["--json", "--project", "{params.project}", "calc", "rename-sheet", "{params.index}", "{params.sheet_name}"]
+      },
+      "calc_set_cell": {
+        "描述": "设置单元格的值/公式",
+        "参数": ["--json", "--project", "{params.project}", "calc", "set-cell", "{params.ref}", "{params.value}"],
+        "可选": [
+          { "当": "params.cell_type", "加": ["--type", "{params.cell_type}"] },
+          { "当": "params.sheet", "加": ["--sheet", "{params.sheet}"] },
+          { "当": "params.formula", "加": ["--formula", "{params.formula}"] }
+        ]
+      },
+
+      "document_new": {
+        "描述": "新建文档并保存为 .lo-cli.json 项目文件（返回后其路径作为后续 project 参数）",
+        "参数": ["--json", "document", "new"],
+        "可选": [
+          { "当": "params.doc_type", "加": ["--type", "{params.doc_type}"] },
+          { "当": "params.doc_name", "加": ["--name", "{params.doc_name}"] },
+          { "当": "params.profile", "加": ["--profile", "{params.profile}"] },
+          { "当": "params.output", "加": ["--output", "{params.output}"] }
+        ]
+      },
+      "document_open": {
+        "描述": "打开已有的项目文件",
+        "参数": ["--json", "document", "open", "{params.path}"]
+      },
+      "document_info": {
+        "描述": "查看当前项目文档信息",
+        "参数": ["--json", "--project", "{params.project}", "document", "info"]
+      },
+      "document_json": {
+        "描述": "打印原始项目 JSON",
+        "参数": ["--json", "--project", "{params.project}", "document", "json"]
+      },
+      "document_profiles": {
+        "描述": "列出可用的页面配置（页面尺寸配置）",
+        "参数": ["--json", "document", "profiles"]
+      },
+      "document_save": {
+        "描述": "保存当前项目（可另存到指定路径）",
+        "参数": ["--json", "--project", "{params.project}", "document", "save"],
+        "可选": [
+          { "当": "params.path", "加": ["{params.path}"] }
+        ]
+      },
+
+      "export_presets": {
+        "描述": "列出所有可用的导出预设",
+        "参数": ["--json", "export", "presets"]
+      },
+      "export_preset_info": {
+        "描述": "查看某个导出预设的详情",
+        "参数": ["--json", "export", "preset-info", "{params.preset}"]
+      },
+      "export_render": {
+        "描述": "把当前项目导出为目标格式文件（odt/ods/odp/docx/xlsx/pptx/pdf/html/txt 等，取决于 preset）",
+        "参数": ["--json", "--project", "{params.project}", "export", "render", "{params.output_path}"],
+        "可选": [
+          { "当": "params.preset", "加": ["--preset", "{params.preset}"] },
+          { "当": "params.overwrite", "加": ["--overwrite"] }
+        ]
+      },
+
+      "impress_add_element": {
+        "描述": "在幻灯片中添加元素",
+        "参数": ["--json", "--project", "{params.project}", "impress", "add-element", "{params.slide_index}"],
+        "可选": [
+          { "当": "params.element_type", "加": ["--type", "{params.element_type}"] },
+          { "当": "params.text", "加": ["--text", "{params.text}"] },
+          { "当": "params.x", "加": ["--x", "{params.x}"] },
+          { "当": "params.y", "加": ["--y", "{params.y}"] },
+          { "当": "params.width", "加": ["--width", "{params.width}"] },
+          { "当": "params.height", "加": ["--height", "{params.height}"] }
+        ]
+      },
+      "impress_add_slide": {
+        "描述": "向演示文稿添加一张幻灯片",
+        "参数": ["--json", "--project", "{params.project}", "impress", "add-slide"],
+        "可选": [
+          { "当": "params.title", "加": ["--title", "{params.title}"] },
+          { "当": "params.content", "加": ["--content", "{params.content}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "impress_list_slides": {
+        "描述": "列出所有幻灯片",
+        "参数": ["--json", "--project", "{params.project}", "impress", "list-slides"]
+      },
+      "impress_remove_slide": {
+        "描述": "按索引删除幻灯片",
+        "参数": ["--json", "--project", "{params.project}", "impress", "remove-slide", "{params.index}"]
+      },
+      "impress_set_content": {
+        "描述": "更新幻灯片的标题和/或内容",
+        "参数": ["--json", "--project", "{params.project}", "impress", "set-content", "{params.index}"],
+        "可选": [
+          { "当": "params.title", "加": ["--title", "{params.title}"] },
+          { "当": "params.content", "加": ["--content", "{params.content}"] }
+        ]
+      },
+
+      "session_status": {
+        "描述": "查看会话状态",
+        "参数": ["--json", "--project", "{params.project}", "session", "status"]
+      },
+      "session_history": {
+        "描述": "查看撤销历史",
+        "参数": ["--json", "--project", "{params.project}", "session", "history"]
+      },
+      "session_undo": {
+        "描述": "撤销上一步操作",
+        "参数": ["--json", "--project", "{params.project}", "session", "undo"]
+      },
+      "session_redo": {
+        "描述": "重做上一步撤销的操作",
+        "参数": ["--json", "--project", "{params.project}", "session", "redo"]
+      },
+
+      "style_apply": {
+        "描述": "把样式应用到指定内容项（仅 Writer）",
+        "参数": ["--json", "--project", "{params.project}", "style", "apply", "{params.style_name}", "{params.index}"]
+      },
+      "style_create": {
+        "描述": "创建新样式",
+        "参数": ["--json", "--project", "{params.project}", "style", "create", "{params.style_name}"],
+        "可选": [
+          { "当": "params.family", "加": ["--family", "{params.family}"] },
+          { "当": "params.parent", "加": ["--parent", "{params.parent}"] },
+          { "当": "params.prop", "加": ["--prop", "{params.prop}"] }
+        ]
+      },
+      "style_list": {
+        "描述": "列出所有样式",
+        "参数": ["--json", "--project", "{params.project}", "style", "list"]
+      },
+      "style_modify": {
+        "描述": "修改已有样式",
+        "参数": ["--json", "--project", "{params.project}", "style", "modify", "{params.style_name}"],
+        "可选": [
+          { "当": "params.prop", "加": ["--prop", "{params.prop}"] }
+        ]
+      },
+      "style_remove": {
+        "描述": "删除样式",
+        "参数": ["--json", "--project", "{params.project}", "style", "remove", "{params.style_name}"]
+      },
+
+      "writer_add_heading": {
+        "描述": "向 Writer 文档添加标题",
+        "参数": ["--json", "--project", "{params.project}", "writer", "add-heading"],
+        "可选": [
+          { "当": "params.text", "加": ["--text", "{params.text}"] },
+          { "当": "params.level", "加": ["--level", "{params.level}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "writer_add_list": {
+        "描述": "向 Writer 文档添加列表",
+        "参数": ["--json", "--project", "{params.project}", "writer", "add-list"],
+        "可选": [
+          { "当": "params.items", "加": ["--items", "{params.items}"] },
+          { "当": "params.list_style", "加": ["--style", "{params.list_style}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "writer_add_page_break": {
+        "描述": "向 Writer 文档添加分页符",
+        "参数": ["--json", "--project", "{params.project}", "writer", "add-page-break"],
+        "可选": [
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "writer_add_paragraph": {
+        "描述": "向 Writer 文档添加段落",
+        "参数": ["--json", "--project", "{params.project}", "writer", "add-paragraph"],
+        "可选": [
+          { "当": "params.text", "加": ["--text", "{params.text}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] },
+          { "当": "params.font_size", "加": ["--font-size", "{params.font_size}"] },
+          { "当": "params.bold", "加": ["--bold"] },
+          { "当": "params.italic", "加": ["--italic"] },
+          { "当": "params.alignment", "加": ["--alignment", "{params.alignment}"] }
+        ]
+      },
+      "writer_add_table": {
+        "描述": "向 Writer 文档添加表格",
+        "参数": ["--json", "--project", "{params.project}", "writer", "add-table"],
+        "可选": [
+          { "当": "params.rows", "加": ["--rows", "{params.rows}"] },
+          { "当": "params.cols", "加": ["--cols", "{params.cols}"] },
+          { "当": "params.position", "加": ["--position", "{params.position}"] }
+        ]
+      },
+      "writer_list": {
+        "描述": "列出 Writer 文档中的所有内容项",
+        "参数": ["--json", "--project", "{params.project}", "writer", "list"]
+      },
+      "writer_remove": {
+        "描述": "按索引删除 Writer 文档中的内容项",
+        "参数": ["--json", "--project", "{params.project}", "writer", "remove", "{params.index}"]
+      },
+      "writer_set_text": {
+        "描述": "设置 Writer 文档中指定内容项的文本",
+        "参数": ["--json", "--project", "{params.project}", "writer", "set-text", "{params.index}", "{params.text}"]
+      }
+    }
+  }
+}
