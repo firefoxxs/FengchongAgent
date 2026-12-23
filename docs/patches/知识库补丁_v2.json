@@ -1,0 +1,319 @@
+{
+  "patch_version": "v2-draft",
+  "generated_at": "2026-12-23",
+  "target": "知识库.json",
+  "merge_policy": "本补丁不直接合并进运行时索引 知识库.json（其为 RAG 文档/块结构，注入提案对象会污染索引元数据）；正确同步方式：全量条目经知识写入通道以四域汇总文档形式入库（自动分块并索引），本文件归档于 docs/patches/ 作为提案底稿",
+  "entries": [
+    {
+      "id": "PLG-001",
+      "domain": "插件",
+      "name": "plugin_manifest",
+      "type": "新增",
+      "priority": "high",
+      "summary": "插件统一 manifest 校验：name/version/entry/permissions/deps，缺失即拒绝加载并说明原因",
+      "acceptance": "示例插件缺字段时拒绝加载并回显原因",
+      "status": "提案"
+    },
+    {
+      "id": "PLG-002",
+      "domain": "插件",
+      "name": "plugin_lifecycle",
+      "type": "新增",
+      "priority": "high",
+      "summary": "load→enable→disable→unload 四态生命周期，状态持久化到黑板",
+      "acceptance": "四态切换后状态可查且可恢复",
+      "status": "提案"
+    },
+    {
+      "id": "PLG-003",
+      "domain": "插件",
+      "name": "plugin_sandbox",
+      "type": "新增",
+      "priority": "high",
+      "summary": "插件失败隔离：崩溃仅隔离自身，超时默认 60s 可配",
+      "acceptance": "注入崩溃用例不影响宿主运行",
+      "status": "提案"
+    },
+    {
+      "id": "PLG-004",
+      "domain": "插件",
+      "name": "plugin_deps",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "插件依赖缺失自动 pip install，复用 Python 工具自动补装机制",
+      "acceptance": "带第三方依赖插件首次加载成功",
+      "status": "提案"
+    },
+    {
+      "id": "PLG-005",
+      "domain": "插件",
+      "name": "plugin_versioning",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "同名插件版本化，代码变化出新版本号，旧版本在 versions/ 可回滚",
+      "acceptance": "改一次代码生成 v2 且可回滚到 v1",
+      "status": "提案"
+    },
+    {
+      "id": "PLG-006",
+      "domain": "插件",
+      "name": "plugin_capability_publish",
+      "type": "新增",
+      "priority": "high",
+      "summary": "插件加载成功即向知识库注册自身工具，装插件=长能力",
+      "acceptance": "装完示例插件后知识库可查到其工具条目",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-001",
+      "domain": "Python工具",
+      "name": "py_tool_search",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "按名称/描述/标签混合检索小工具，回显运行次数与最后状态；写新工具前先查为强制动作",
+      "acceptance": "历史工具关键词命中率≥90%",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-002",
+      "domain": "Python工具",
+      "name": "py_tool_pipeline",
+      "type": "新增",
+      "priority": "high",
+      "summary": "多小工具编排：声明 A→B→C 顺序与传参，一次后台运行，任务id查询进度",
+      "acceptance": "串 3 个历史工具跑通真实数据链",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-003",
+      "domain": "Python工具",
+      "name": "py_tool_artifact",
+      "type": "新增",
+      "priority": "high",
+      "summary": "工具间产物通道：A 输出自动登记，B 以 $artifact:名称 引用",
+      "acceptance": "两工具经产物通道接力成功",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-004",
+      "domain": "Python工具",
+      "name": "py_tool_schema",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "参数/输出 JSON Schema 校验，坏参数启动前拦截",
+      "acceptance": "注入坏参数被拒且不启动进程",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-005",
+      "domain": "Python工具",
+      "name": "py_tool_retry",
+      "type": "新增",
+      "priority": "low",
+      "summary": "统一重试策略（次数/退避），网络类工具免重复 try/except",
+      "acceptance": "含瞬时失败用例按策略重试成功",
+      "status": "提案"
+    },
+    {
+      "id": "PYT-006",
+      "domain": "Python工具",
+      "name": "py_tool_lock",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "依赖版本快照（requirements pin），防自动补装拉到不兼容新版本",
+      "acceptance": "锁定版本后重跑历史工具结果不变",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-001",
+      "domain": "Office工具",
+      "name": "office_unified_io",
+      "type": "新增",
+      "priority": "high",
+      "summary": "打开-操作-校验-另存四步抽象层，docx/xlsx/pptx/odt 共用动作语义，逐格式仅保留差异表",
+      "acceptance": "四类格式各 1 例走通四步",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-002",
+      "domain": "Office工具",
+      "name": "office_guard_pseudo",
+      "type": "增强",
+      "priority": "high",
+      "summary": "伪格式哨兵工具化：打开前读 magic bytes 宣告真实格式再进对应管线（.xls/.ppt 后缀防御）",
+      "acceptance": "伪格式样例被正确识别并放行到对应管线",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-003",
+      "domain": "Office工具",
+      "name": "office_snapshot",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "存档/快照/滚回统一 API 与命名规则（<原名>_T阶段副本），替换散落副本做法",
+      "acceptance": "一次操作生成标准命名快照且可滚回",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-004",
+      "domain": "Office工具",
+      "name": "office_verify",
+      "type": "新增",
+      "priority": "high",
+      "summary": "另存后自动对账：docx 数段数表、xlsx 数 sheet、pptx 数 slide，账实相符才落库",
+      "acceptance": "篡改用例对账失败被抓",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-005",
+      "domain": "Office工具",
+      "name": "docx_table_rw",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "合并单元格读写已有，补跨页表格与单元格内多段落",
+      "acceptance": "跨页+多段落样张读写回真",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-006",
+      "domain": "Office工具",
+      "name": "xlsx_date_recheck",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "日期回归夹具常驻化：任何 Office 改动后一键复演",
+      "acceptance": "回归夹具一键复演全绿",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-007",
+      "domain": "Office工具",
+      "name": "pptx_table_rw",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "PPT 表格读写工具与 docx 能力对齐（v1 只有表格夹具）",
+      "acceptance": "表格幻灯片读写回真",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-008",
+      "domain": "Office工具",
+      "name": "lo_cli_session",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "LibreOffice CLI 会话化：一次启动多次操作摊薄启动开销，.lo-cli.json 侧账保留",
+      "acceptance": "会话内 3 次连续操作计时优于逐次启动",
+      "status": "提案"
+    },
+    {
+      "id": "OFF-009",
+      "domain": "Office工具",
+      "name": "office_doc_reports",
+      "type": "增强",
+      "priority": "low",
+      "summary": "战报生成沉淀为模板工具，docx/md 双出口",
+      "acceptance": "同一数据两次生成格式一致",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-001",
+      "domain": "桌面软件操作",
+      "name": "screen_ocr_fix",
+      "type": "修复",
+      "priority": "P1",
+      "summary": "三通路 E_OCR_FAILED：语言包自检+管道探针定位后修复（todo#9）",
+      "acceptance": "三通路中文样张全绿",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-002",
+      "domain": "桌面软件操作",
+      "name": "batch_assert_fix",
+      "type": "修复",
+      "priority": "P1",
+      "summary": "window_desktop_batch「窗口出现」断言通道修正并公示正确写法（todo#10）",
+      "acceptance": "预存/将现/同轮诞生三型各 1 例通过",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-003",
+      "domain": "桌面软件操作",
+      "name": "batch_steps_echo",
+      "type": "修复",
+      "priority": "P2",
+      "summary": "batch 早停时回显已执行 steps 数组（todo#11）",
+      "acceptance": "构造早停用例回显完整",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-004",
+      "domain": "桌面软件操作",
+      "name": "uia_table_read_fix",
+      "type": "修复",
+      "priority": "P1",
+      "summary": "GridPattern 数值层污染为表头：DirectUI 项改按 NameProperty 拆列取值（todo#12）",
+      "acceptance": "27×4 结构+数值双对账",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-005",
+      "domain": "桌面软件操作",
+      "name": "expectation_matrix",
+      "type": "新增",
+      "priority": "high",
+      "summary": "动作前声明期望窗口/文本状态，动作后自动核验（todo#8 上半）",
+      "acceptance": "矩阵全绿",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-006",
+      "domain": "桌面软件操作",
+      "name": "dpi_scale_robust",
+      "type": "增强",
+      "priority": "low",
+      "summary": "DPI/缩放变化下找图重校准+纯色模板色盲补丁复测（todo#8 下半）",
+      "acceptance": "两档缩放找图通过",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-007",
+      "domain": "桌面软件操作",
+      "name": "clip_get/clip_set",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "收编 setclip.ps1 为正式剪贴板工具，作桌面软件与文档工具共用中转通道",
+      "acceptance": "写入→读取回真",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-008",
+      "domain": "桌面软件操作",
+      "name": "window_resize/Maximize",
+      "type": "新增",
+      "priority": "medium",
+      "summary": "补齐窗口尺寸类动作（v1 只有 move）",
+      "acceptance": "resize/maximize 状态核验通过",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-009",
+      "domain": "桌面软件操作",
+      "name": "notepad_e2e_suite",
+      "type": "增强",
+      "priority": "medium",
+      "summary": "dump_notepad/set_notepad_text/save_np_to_desktop 三个 ps1 收编为标准工具集，作其余桌面软件复刻模板",
+      "acceptance": "记事本 E2E 三步骤连跑通过",
+      "status": "提案"
+    },
+    {
+      "id": "DSK-010",
+      "domain": "桌面软件操作",
+      "name": "legacy_format_rule",
+      "type": "增强",
+      "priority": "low",
+      "summary": "旧格式（如 伪格式演示.ppt）先转存再操作，操作记入侧账",
+      "acceptance": "旧格式样例按规范处理留痕",
+      "status": "提案"
+    }
+  ],
+  "status_note": "已评审通过（2026-12-23），31 条全部保留 status=提案 直至逐条实施验收后翻转为 Done"
+}
