@@ -136,6 +136,113 @@ def cmd_lifecycle(plugin_dir, action):
     _out({"action": action, "plugin": pid, "状态迁移": f"{cur} → {new_state}"})
 
 
+# ---------------------------------------------------------------- PLG-005
+def _hash_tree(root, skip=("versions",)):
+    """插件目录内容指纹：相对路径+字节内容的组合 sha256（前 16 位）。"""
+    import hashlib
+    h = hashlib.sha256()
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in skip]
+        for fn in sorted(filenames):
+            fp = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fp, root).replace("\\", "/")
+            h.update(rel.encode("utf-8"))
+            with open(fp, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()[:16]
+
+
+def _ver_states():
+    return _load_json(os.path.join(_here(), ".版本状态.json"), {})
+
+
+def _save_ver_states(states):
+    with open(os.path.join(_here(), ".版本状态.json"), "w", encoding="utf-8") as f:
+        json.dump(states, f, ensure_ascii=False, indent=2)
+
+
+def _plugin_uid(plugin_dir):
+    mf = _load_json(os.path.join(plugin_dir, "plugin.json"), {}) or {}
+    return mf.get("id", os.path.basename(os.path.abspath(plugin_dir)))
+
+
+def _snapshot(plugin_dir, tag="版本快照"):
+    """把插件当前内容（除 versions/）存入 versions/v{N+1}，哈希无变化则跳过。"""
+    root = os.path.abspath(plugin_dir)
+    vdir = os.path.join(root, "versions")
+    digest = _hash_tree(root)
+    states = _ver_states()
+    uid = _plugin_uid(plugin_dir)
+    st = states.setdefault(uid, {"最新": 0, "条目": []})
+    if st["条目"] and st["条目"][-1].get("哈希") == digest:
+        return {"跳过": True, "哈希": digest, "最新": st["最新"]}
+    n = st["最新"] + 1
+    target = os.path.join(vdir, f"v{n}")
+    os.makedirs(target, exist_ok=True)
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ("versions",)]
+        for fn in filenames:
+            fp = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fp, root)
+            dst = os.path.join(target, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(fp, "rb") as src, open(dst, "wb") as out:
+                out.write(src.read())
+    st["最新"] = n
+    st["条目"].append({"版本": n, "哈希": digest,
+                       "时间": time.strftime("%Y-%m-%d %H:%M:%S"), "标签": tag})
+    _save_ver_states(states)
+    return {"新建": f"v{n}", "哈希": digest, "目录": os.path.relpath(target, root)}
+
+
+def cmd_version(plugin_dir, sub, ver=None):
+    root = os.path.abspath(plugin_dir)
+    if sub == "快照":
+        _out({"action": "version.快照", "plugin": _plugin_uid(plugin_dir),
+              **_snapshot(plugin_dir)})
+    if sub == "列表":
+        st = _ver_states().get(_plugin_uid(plugin_dir), {"最新": 0, "条目": []})
+        _out({"action": "version.列表", "plugin": _plugin_uid(plugin_dir),
+              "最新": st["最新"], "条目": st["条目"],
+              "当前哈希": _hash_tree(root)})
+    if sub == "回滚":
+        if not ver:
+            _fail("invalid", "回滚需要版本号，如：version <插件目录> 回滚 1")
+        states = _ver_states()
+        uid = _plugin_uid(plugin_dir)
+        st = states.get(uid)
+        entry = next((e for e in (st or {}).get("条目", []) if e["版本"] == int(ver)), None)
+        if entry is None:
+            _fail("invalid", f"版本 v{ver} 不存在")
+        src = os.path.join(root, "versions", f"v{ver}")
+        # 安全：回滚前把当前现场留档为 wip/<时间戳>
+        wip = os.path.join(root, "versions", "wip", time.strftime("%Y%m%d_%H%M%S"))
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in ("versions",)]
+            for fn in filenames:
+                fp = os.path.join(dirpath, fn)
+                rel = os.path.relpath(fp, root)
+                dst = os.path.join(wip, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(fp, "rb") as a, open(dst, "wb") as b:
+                    b.write(a.read())
+        # 恢复目标版本
+        for dirpath, dirnames, filenames in os.walk(src):
+            for fn in filenames:
+                fp = os.path.join(dirpath, fn)
+                rel = os.path.relpath(fp, src)
+                dst = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(fp, "rb") as a, open(dst, "wb") as b:
+                    b.write(a.read())
+        after = _hash_tree(root)
+        if after != entry["哈希"]:
+            _fail("call_failed", f"回滚后哈希不匹配：现 {after} ≠ 目标 {entry['哈希']}")
+        _out({"action": "version.回滚", "plugin": uid, "回滚到": f"v{ver}",
+              "哈希": after, "现场留档": os.path.relpath(wip, root),
+              "校验": "回读一致"})
+
+
 # ---------------------------------------------------------------- PLG-004
 def ensure_deps(deps, timeout=300):
     """逐依赖 import 探测，缺失才 pip install。返回结构化结果。"""
@@ -285,6 +392,10 @@ if __name__ == "__main__":
             else:
                 i += 1
         cmd_invoke(pdir, op, kv, timeout=to)
+    elif action == "version":
+        if not rest:
+            _fail("invalid", "version 需要 快照|列表|回滚")
+        cmd_version(pdir, rest[0], rest[1] if len(rest) > 1 else None)
     elif action == "selftest":
         cmd_selftest(pdir)
     else:
