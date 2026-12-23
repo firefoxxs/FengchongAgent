@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demo-hello"
+version = "1.0.1"
+description = "风虫智体 演示插件：greet/info/crash/hang，用于 PLG 插件框架契约验收"
+requires-python = ">=3.9"
+dependencies = ["packaging"]
+
+[project.scripts]
+demo-hello = "demo_hello.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

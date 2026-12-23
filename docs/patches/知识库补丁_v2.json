@@ -12,7 +12,8 @@
       "priority": "high",
       "summary": "插件统一 manifest 校验：name/version/entry/permissions/deps，缺失即拒绝加载并说明原因",
       "acceptance": "示例插件缺字段时拒绝加载并回显原因",
-      "status": "提案"
+      "status": "验收通过",
+      "验收记录": "plg框架 selftest 10/10 全绿（2026-12-23）；PLG-006 能力已注册知识库 doc_1798031146327"
     },
     {
       "id": "PLG-002",
@@ -22,7 +23,8 @@
       "priority": "high",
       "summary": "load→enable→disable→unload 四态生命周期，状态持久化到黑板",
       "acceptance": "四态切换后状态可查且可恢复",
-      "status": "提案"
+      "status": "验收通过",
+      "验收记录": "plg框架 selftest 10/10 全绿（2026-12-23）；PLG-006 能力已注册知识库 doc_1798031146327"
     },
     {
       "id": "PLG-003",
@@ -32,7 +34,8 @@
       "priority": "high",
       "summary": "插件失败隔离：崩溃仅隔离自身，超时默认 60s 可配",
       "acceptance": "注入崩溃用例不影响宿主运行",
-      "status": "提案"
+      "status": "验收通过",
+      "验收记录": "plg框架 selftest 10/10 全绿（2026-12-23）；PLG-006 能力已注册知识库 doc_1798031146327"
     },
     {
       "id": "PLG-004",
@@ -42,7 +45,8 @@
       "priority": "medium",
       "summary": "插件依赖缺失自动 pip install，复用 Python 工具自动补装机制",
       "acceptance": "带第三方依赖插件首次加载成功",
-      "status": "提案"
+      "status": "验收通过",
+      "验收记录": "plg框架 selftest 10/10 全绿（2026-12-23）；PLG-006 能力已注册知识库 doc_1798031146327"
     },
     {
       "id": "PLG-005",
@@ -62,7 +66,8 @@
       "priority": "high",
       "summary": "插件加载成功即向知识库注册自身工具，装插件=长能力",
       "acceptance": "装完示例插件后知识库可查到其工具条目",
-      "status": "提案"
+      "status": "验收通过",
+      "验收记录": "plg框架 selftest 10/10 全绿（2026-12-23）；PLG-006 能力已注册知识库 doc_1798031146327"
     },
     {
       "id": "PYT-001",
@@ -315,5 +320,5 @@
       "status": "提案"
     }
   ],
-  "status_note": "已评审通过（2026-12-23），31 条全部保留 status=提案 直至逐条实施验收后翻转为 Done"
+  "status_note": "PLG 五条已验收（2026-12-23），余 PLG-005 及其他域条目仍为提案"
 }
