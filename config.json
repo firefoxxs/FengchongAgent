@@ -17,27 +17,37 @@
         {
             "name": "硅基流动",
             "base_url": "https://api.siliconflow.cn/v1/",
-            "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "api_key": "sk-rhxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
             "model": "zai-org/GLM-5.3-Flash",
-            "timeout_seconds": 300
+            "timeout_seconds": 1200,
+            "video_model": "MiniMaxAI/MiniMax-H3",
+            "i2i_model": "Qwen/Qwen-Image-Edit-2509"
         }
     ],
     
     "复杂任务模型": {
         "启用": true,
-        "name": "硅基流动-复杂任务",
+        "name": "deepseek-复杂任务",
         "base_url": "https://api.deepseek.com",
-        "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "model": "deepseek-flash",
         "timeout_seconds": 300,
         "max_rounds": 10,
         "系统提示词": "你是一个资深软件工程师，请认真完成交付的编码和分析任务。直接给出结果，不要问问题。"
     },
+        "审核模型": {
+        "启用": true,
+        "name": "director-reviewer",
+        "base_url": "https://api.siliconflow.cn/v1/",
+        "api_key": "sk-4444444444444444444444444444444",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "timeout_seconds": 600
+    },
     "语音模型": {
         "启用": true,
         "name": "voice",
         "本地优先": true,
-        "本地启用": true,
+        "本地启用": false,
         "本地": {
             "地址": "http://127.0.0.1:8011",
             "tts语音": "af_sky",
@@ -46,13 +56,33 @@
             "timeout_seconds": 300
         },
         "云端": {
-            "地址": "https://api.siliconflow.cn/v1//uploads/audio/voice",
-            "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            "tts模型": "Qwen/Qwen3-ASR-1.7B",
+            "地址": "https://api.siliconflow.cn/v1/",
+            "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "tts模型": "fnlp/MOSS-TTSD-v0.5",
             "stt模型": "whisper-1",
             "tts语音": "zf_xiaobei",
             "tts格式": "mp3"
         }
+    },
+    "嵌入": {
+        "启用": true,
+        "地址": "http://127.0.0.1:8010",
+        "模型名": "Qwen3-Embedding-4B",
+        "维度": 2560
+      },
+    "云视频": {
+        "启用": false,
+        "名称": "cloud_ark",
+        "地址": "https://ark.cn-beijing.volces.com/api/v3",
+        "api_key": "你的火山方舟 API Key",
+        "模型": "Doubao-Seedance-2.6-flash",
+        "分辨率": "720p",
+        "比例": "自适应",
+        "每秒单价元": 0.15,
+        "单次确认": true,
+        "每日金额上限": 200,
+        "每日次数上限": 100,
+        "超时秒": 900
     },
     "max_rounds": 40,
     "tool_root": ".",
@@ -90,36 +120,35 @@
         "启用": true,
         "文件路径": "人格档案.json"
     },
-    "嵌入": {
-        "启用": true,
-        "地址": "http://127.0.0.1:8010",
-        "模型名": "Qwen3-Embedding-4B",
-        "维度": 2560
-      },
     "QQ机器人": {
         "启用": true,
         "AppID": "1906518920",
-        "AppSecret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "AppSecret": "xxxxxxxxxxxxxxxxxx"
+    },
+    "微信ClawBot": {
+        "启用": true,
+        "机器人标识": "FengChongZhiTi/1.0.0",
+        "接口地址": "https://ilinkai.weixin.qq.com"
     },
     "企微智能机器人": {
         "启用": true,
-        "BotID": "aibhFHv2hVMzU1ei-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        "Secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "BotID": "aibhFHv2hVMzU1ei-xxxxxxxxxxxxxxxxxxx",
+        "Secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "长连接地址": "wss://openws.work.weixin.qq.com",
         "欢迎语": "你好，我是风虫智体，有什么可以帮你？"
     },
     "企微主动管理": {
     "启用": true,
-      "授权用户ID": ["XiaoBoBo"],
+      "授权用户ID": ["xxxxxxxxxxxxxx"],
     "端点": {
-        "消息":   "https://qyapi.weixin.qq.com/mcp/v2/bot/msg?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-Q",
-        "邮件":   "https://qyapi.weixin.qq.com/mcp/v2/bot/mail?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        "文档":   "https://qyapi.weixin.qq.com/mcp/v2/bot/doc?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-ESnXWdt9GkidbpQ",
-        "待办":   "https://qyapi.weixin.qq.com/mcp/v2/bot/todo?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-LND4sgV9QLrf0Q",
-        "日程":   "https://qyapi.weixin.qq.com/mcp/v2/bot/schedule?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        "会议":   "https://qyapi.weixin.qq.com/mcp/v2/bot/meeting?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-EXXHCyjxVJyzK1GPkMCCg",
-        "微盘":   "https://qyapi.weixin.qq.com/mcp/v2/bot/disk?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        "通讯录": "https://qyapi.weixin.qq.com/mcp/v2/bot/contact?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-dvdgEMutA"
+        "消息":   "https://qyapi.weixin.qq.com/mcp/v2/bot/msg?apikey=yOKewClAX4kI8XpxtOn-Qxxxxxxxxxxxxxxxxxxxxxxxxx-Q",
+        "邮件":   "https://qyapi.weixin.qq.com/mcp/v2/bot/mail?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxA",
+        "文档":   "https://qyapi.weixin.qq.com/mcp/v2/bot/doc?apikey=yOKewClAX4kI8XpxtOn-QxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxdbpQ",
+        "待办":   "https://qyapi.weixin.qq.com/mcp/v2/bot/todo?apikey=yOKewClAX4kI8XpxtOn-QYxxxxxxxxxxxxxxxxx4sgV9QLrf0Q",
+        "日程":   "https://qyapi.weixin.qq.com/mcp/v2/bot/schedule?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxg",
+        "会议":   "https://qyapi.weixin.qq.com/mcp/v2/bot/meeting?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "微盘":   "https://qyapi.weixin.qq.com/mcp/v2/bot/disk?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "通讯录": "https://qyapi.weixin.qq.com/mcp/v2/bot/contact?apikey=yOKewClAX4kI8XpxtOn-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtA"
       }
     },
     "计划任务": {
@@ -172,7 +201,7 @@
         "启用": false,
         "邮箱地址": "9767475@qq.com",
         "显示名": "风虫智体",
-        "授权码": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "授权码": "xxxxxxxxxxxxxxxxxxxx",
         "收信协议": "IMAP",
         "收信主机": "imap.qq.com",
         "收信端口": 993,
@@ -187,7 +216,7 @@
         "启用": true,
         "邮箱地址": "firefoxxs@163.com",
         "显示名": "风虫智体",
-        "授权码": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "授权码": "Nxxxxxxxxxxxxxxxxxxxxx",
         "收信协议": "POP3",
         "收信主机": "pop.163.com",
         "收信端口": 995,

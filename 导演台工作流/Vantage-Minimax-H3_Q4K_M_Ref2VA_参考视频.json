@@ -1,0 +1,697 @@
+{
+  "115": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "分辨率选择器",
+      "ver": "0.30.0"
+    },
+    "class_type": "ResolutionSelector",
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.7,
+      "multiple": 32
+    }
+  },
+  "119": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Load Audio VAE",
+      "ver": "0.30.0"
+    },
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "120": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Load Video VAE",
+      "ver": "0.30.0"
+    },
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "121": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "VAE解码（音频）",
+      "ver": "0.30.0"
+    },
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ]
+    }
+  },
+  "122": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "VAE解码",
+      "ver": "0.30.0"
+    },
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "120",
+        0
+      ]
+    }
+  },
+  "123": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "K采样器选择",
+      "ver": "0.30.0"
+    },
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "124": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "基本调度器",
+      "ver": "0.30.0"
+    },
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "denoise": 1,
+      "model": [
+        "203",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 20
+    }
+  },
+  "125": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "自定义采样器（高级）",
+      "ver": "0.30.0"
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "guider": [
+        "126",
+        0
+      ],
+      "latent_image": [
+        "181",
+        1
+      ],
+      "noise": [
+        "129",
+        0
+      ],
+      "sampler": [
+        "123",
+        0
+      ],
+      "sigmas": [
+        "124",
+        0
+      ]
+    }
+  },
+  "126": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "基本引导器",
+      "ver": "0.30.0"
+    },
+    "class_type": "BasicGuider",
+    "inputs": {
+      "conditioning": [
+        "181",
+        0
+      ],
+      "model": [
+        "203",
+        0
+      ]
+    }
+  },
+  "128": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "加载CLIP",
+      "ver": "0.30.0"
+    },
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "device": "default",
+      "type": "minimax"
+    }
+  },
+  "129": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "随机噪波",
+      "ver": "0.30.0"
+    },
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": __种子__
+    }
+  },
+  "130": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "创建视频",
+      "ver": "0.30.0"
+    },
+    "class_type": "CreateVideo",
+    "inputs": {
+      "audio": [
+        "121",
+        0
+      ],
+      "bit_depth": 8,
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "color_space": "sRGB",
+      "fps": 24,
+      "images": [
+        "122",
+        0
+      ]
+    }
+  },
+  "132": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "数学表达式",
+      "ver": "0.30.0"
+    },
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "133",
+        0
+      ]
+    }
+  },
+  "133": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Duration (Seconds)",
+      "ver": "0.30.0"
+    },
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": __时长秒__
+    }
+  },
+  "135": {
+    "_meta": {
+      "cnr_id": "comfyui-gguf",
+      "title": "Unet Loader (GGUF)",
+      "ver": "1.1.10"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf"
+    }
+  },
+  "136": {
+    "_meta": {
+      "cnr_id": "rgthree-comfy",
+      "title": "Any Switch (rgthree)",
+      "ver": "1.0.2605082257"
+    },
+    "class_type": "Any Switch (rgthree)",
+    "inputs": {
+      "any_02": [
+        "135",
+        0
+      ]
+    }
+  },
+  "137": {
+    "_meta": {
+      "cnr_id": "rgthree-comfy",
+      "title": "Power Lora Loader (rgthree)",
+      "ver": "1.0.2605082257"
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "clip": [
+        "128",
+        0
+      ],
+      "model": [
+        "155",
+        0
+      ],
+      "➕ Add Lora": ""
+    }
+  },
+  "139": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Image 1",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__参考图0__"
+    }
+  },
+  "140": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Image 2",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__参考图1__"
+    }
+  },
+  "148": {
+    "_meta": {
+      "cnr_id": "comfyui-kjnodes",
+      "title": "Resize Image v2",
+      "ver": "1.4.7"
+    },
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "crop_position": "center",
+      "device": "cpu",
+      "divisible_by": 32,
+      "height": [
+        "115",
+        1
+      ],
+      "image": [
+        "139",
+        0
+      ],
+      "keep_proportion": "pad",
+      "pad_color": "0, 0, 0",
+      "upscale_method": "nearest-exact",
+      "width": [
+        "115",
+        0
+      ]
+    }
+  },
+  "149": {
+    "_meta": {
+      "cnr_id": "comfyui-kjnodes",
+      "title": "Resize Image v2",
+      "ver": "1.4.7"
+    },
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "crop_position": "center",
+      "device": "cpu",
+      "divisible_by": 32,
+      "height": [
+        "115",
+        1
+      ],
+      "image": [
+        "140",
+        0
+      ],
+      "keep_proportion": "pad",
+      "pad_color": "0, 0, 0",
+      "upscale_method": "nearest-exact",
+      "width": [
+        "115",
+        0
+      ]
+    }
+  },
+  "155": {
+    "_meta": {
+      "cnr_id": "comfyui-kjnodes",
+      "title": "Patch Sage Attention KJ",
+      "ver": "1.4.7"
+    },
+    "class_type": "PathchSageAttentionKJ",
+    "inputs": {
+      "allow_compile": true,
+      "model": [
+        "202",
+        0
+      ],
+      "sage_attention": "auto"
+    }
+  },
+  "159": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Input Text (Prompt)",
+      "ver": "0.30.0"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "text": "__提示词__",
+      "value": "缓缓飞起来"
+    }
+  },
+  "161": {
+    "_meta": {
+      "cnr_id": "comfyui-kjnodes",
+      "title": "Resize Image v2",
+      "ver": "1.4.7"
+    },
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "crop_position": "center",
+      "device": "cpu",
+      "divisible_by": 32,
+      "height": 512,
+      "image": [
+        "162",
+        0
+      ],
+      "keep_proportion": "pad",
+      "pad_color": "0, 0, 0",
+      "upscale_method": "nearest-exact",
+      "width": 512
+    }
+  },
+  "162": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Image 3",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__参考图2__"
+    }
+  },
+  "163": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Image 4",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    }
+  },
+  "164": {
+    "_meta": {
+      "cnr_id": "comfyui-kjnodes",
+      "title": "Resize Image v2",
+      "ver": "1.4.7"
+    },
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "crop_position": "center",
+      "device": "cpu",
+      "divisible_by": 32,
+      "height": 512,
+      "image": [
+        "161",
+        0
+      ],
+      "keep_proportion": "pad",
+      "pad_color": "0, 0, 0",
+      "upscale_method": "nearest-exact",
+      "width": 512
+    }
+  },
+  "168": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Video 1",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "__参考视频0__",
+      "video-preview": ""
+    }
+  },
+  "169": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "Video 2",
+      "ver": "0.30.0"
+    },
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "__参考视频1__",
+      "video-preview": ""
+    }
+  },
+  "180": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "获取视频元素",
+      "ver": "0.30.0"
+    },
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "168",
+        0
+      ]
+    }
+  },
+  "181": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "MiniMax H3 参考转视频",
+      "ver": "0.30.0"
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "audio_vae": [
+        "119",
+        0
+      ],
+      "clip": [
+        "128",
+        0
+      ],
+      "height": [
+        "115",
+        1
+      ],
+      "length": [
+        "132",
+        1
+      ],
+      "prompt": [
+        "159",
+        0
+      ],
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "148",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "149",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "161",
+        0
+      ],
+      "ref_images.ref_image_3": [
+        "164",
+        0
+      ],
+      "ref_video_audios.ref_video_audio_0": [
+        "193",
+        1
+      ],
+      "ref_video_audios.ref_video_audio_1": [
+        "195",
+        1
+      ],
+      "ref_videos.ref_video_0": [
+        "180",
+        0
+      ],
+      "ref_videos.ref_video_1": [
+        "182",
+        0
+      ],
+      "vae": [
+        "120",
+        0
+      ],
+      "width": [
+        "115",
+        0
+      ]
+    }
+  },
+  "182": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "获取视频元素",
+      "ver": "0.30.0"
+    },
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "169",
+        0
+      ]
+    }
+  },
+  "193": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "获取视频元素",
+      "ver": "0.30.0"
+    },
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "168",
+        0
+      ]
+    }
+  },
+  "195": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "获取视频元素",
+      "ver": "0.30.0"
+    },
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "169",
+        0
+      ]
+    }
+  },
+  "200": {
+    "_meta": {
+      "title": "MiniMax H3 Memory Efficient Sol Attention Patch"
+    },
+    "class_type": "MiniMaxH3MemoryEfficientSolAttentionPatch",
+    "inputs": {
+      "dense_blocks": "",
+      "enabled": true,
+      "int8_pv": false,
+      "int8_qk": false,
+      "min_tokens": 4096,
+      "model": [
+        "136",
+        0
+      ],
+      "sink_conditioning": "exact_kv",
+      "strict": false,
+      "tau": 1,
+      "thresh_type": "diag"
+    }
+  },
+  "201": {
+    "_meta": {
+      "title": "MiniMax H3 Fused Modulation"
+    },
+    "class_type": "MiniMaxH3FusedModulation",
+    "inputs": {
+      "enabled": true,
+      "model": [
+        "200",
+        0
+      ]
+    }
+  },
+  "202": {
+    "_meta": {
+      "title": "MiniMax H3 Chunk FeedForward"
+    },
+    "class_type": "MiniMaxH3ChunkFeedForward",
+    "inputs": {
+      "chunks": 4,
+      "enabled": true,
+      "min_tokens": 8192,
+      "model": [
+        "201",
+        0
+      ]
+    }
+  },
+  "203": {
+    "_meta": {
+      "title": "Spectrum Apply MiniMax H3"
+    },
+    "class_type": "SpectrumApplyMiniMaxH3",
+    "inputs": {
+      "anchor_residual_feedback": false,
+      "audio_blend_weight": 0,
+      "blend_weight": 0.5,
+      "bootstrap_first_forecast": true,
+      "debug": false,
+      "degree": 1,
+      "enabled": true,
+      "flex_window": 0.75,
+      "generic_correction_attenuation": "no_attenuation",
+      "generic_correction_limit": 0.4,
+      "generic_correction_limiter": "hard_clip",
+      "generic_correction_mode": "coordinate_rls",
+      "history_storage": "system_ram",
+      "max_history": 8,
+      "model": [
+        "137",
+        0
+      ],
+      "model_aware_mode": "schedule",
+      "model_aware_replay_generic_correction": false,
+      "model_aware_risk_threshold": 0.65,
+      "model_aware_trust_shrinkage": false,
+      "offline_archive_storage": "system_ram",
+      "offline_smoothing_replay": true,
+      "ridge_lambda": 0.1,
+      "sa_pece_forecast_policy": "balanced",
+      "selective_rollback_correction": false,
+      "tail_actual_steps": 1,
+      "warmup_steps": 1,
+      "window_size": 2
+    }
+  },
+  "92": {
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "title": "保存视频",
+      "ver": "0.30.0"
+    },
+    "class_type": "SaveVideo",
+    "inputs": {
+      "codec": "auto",
+      "filename_prefix": "__文件名前缀__",
+      "format": "auto",
+      "format.codec": "auto",
+      "video": [
+        "130",
+        0
+      ]
+    }
+  }
+}
